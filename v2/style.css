@@ -1,6 +1,6 @@
 /* BooKLove v2 — one cream look (tokens and fonts copied from the hub index.html; accent = garnet). */
 :root{--bg:#FBF9F4;--surface:#F3EEE4;--ink:#23201B;--muted:#6B6459;--accent:#8C2F39;--line:#E3DCCF;
---wed:#3f6f63;--wed-soft:#e7f0ec;--fri:#6f5717;--fri-soft:#f4eeda;
+--wed:#3f6f63;--wed-soft:#e7f0ec;--fri:#6f5717;--fri-soft:#f4eeda;--tue:#3d5a80;--tue-soft:#e8eef6;
 --serif:'Nanum Myeongjo',Georgia,'Apple SD Gothic Neo',serif;
 --sans:'Pretendard','Apple SD Gothic Neo','맑은 고딕',system-ui,sans-serif;--tabh:64px;}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -68,6 +68,8 @@ h2.sec{font-family:var(--serif);font-size:1.3125rem;margin:38px 0 4px}
 .row .d{font-size:0.8125rem;color:var(--muted);margin-top:3px}
 .row.nocv{grid-template-columns:1fr}
 .row.locked{opacity:.7}
+.row.nocv.d-wed,.row.nocv.d-fri,.row.nocv.d-tue,.row.nocv.d-etc{border-bottom:0;border-radius:12px;padding:12px 14px;margin-bottom:6px;border-left:4px solid transparent}
+.row.d-wed{background:var(--wed-soft);border-left-color:var(--wed)}.row.d-fri{background:var(--fri-soft);border-left-color:var(--fri)}.row.d-tue{background:var(--tue-soft);border-left-color:var(--tue)}.row.d-etc{background:var(--surface);border-left-color:var(--muted)}
 .grp{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;margin-bottom:14px}
 .grp h3{font-family:var(--serif);font-size:1.125rem;line-height:1.4}
 .grp p.l{font-size:0.9375rem;color:var(--muted);margin:2px 0 6px}

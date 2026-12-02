@@ -394,12 +394,13 @@
     return h('a', { class: 'row', href: '#/book/' + b.slug }, cover(b),
       h('div', null, h('div', { class: 't' }, b.title), h('div', { class: 'h' }, b.hook)));
   }
+  function dayCls(d) { return d === '수' ? 'd-wed' : d === '금' ? 'd-fri' : d === '화' ? 'd-tue' : 'd-etc'; }
   function sessionRow(x, showBook) {
     var s = x.s, b = x.b;
     var when = dot(s.date) + ' (' + s.day + ') · ' + s.round + '회';
-    if (s.locked) return h('div', { class: 'row nocv locked' },
+    if (s.locked) return h('div', { class: 'row nocv locked ' + dayCls(s.day) },
       h('div', null, showBook ? h('div', { class: 't' }, b.title) : null, h('div', { class: 'h' }, '🔒 이 기록은 모임 안에서만 열립니다.'), h('div', { class: 'd' }, when)));
-    return h('a', { class: 'row nocv', href: BASE + s.href },
+    return h('a', { class: 'row nocv ' + dayCls(s.day), href: BASE + s.href },
       h('div', null, showBook ? h('div', { class: 't' }, b.title) : null, h('div', { class: 'h' }, s.hook), h('div', { class: 'd' }, when + ' · 기록 읽기 →')));
   }
 
