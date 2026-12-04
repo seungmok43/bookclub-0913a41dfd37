@@ -5595,6 +5595,18 @@ window.V2_DATA = {
 "hook": "돈은 목적이 아니라 소금 같은 도구 — 이웃과 선한 일에 연결될 때 비로소 의미가 된다.",
 "href": "money/",
 "sessions": []
+},
+{
+"slug": "zorba",
+"title": "그리스인 조르바",
+"author": "니코스 카잔차키스",
+"cover": "covers/zorba.jpg",
+"tone": "",
+"days": [],
+"period": "",
+"hook": "",
+"href": "zorba/",
+"sessions": []
 }
 ]
 };

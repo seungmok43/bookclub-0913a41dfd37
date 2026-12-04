@@ -29,5 +29,6 @@ window.BOOKLOVE_CATALOG = [
 {"slug": "creation-regained", "title": "창조 타락 구속", "author": "알버트 월터스", "cover": "covers/creation-regained.jpg", "sessions": [{"date": "2024-02-21", "day": "수", "round": 1, "href": "creation-regained/2024-02-21/"}]},
 {"slug": "calvinist", "title": "칼빈주의와 사랑에 빠진 젊은이에게 보내는 편지", "author": "제임스 K.A. 스미스", "cover": "covers/calvinist.jpg", "sessions": [{"date": "2024-01-31", "day": "수", "round": 1, "href": "calvinist/2024-01-31/"}]},
 {"slug": "counterfeit-gods", "title": "내가 만든 신", "author": "팀 켈러", "cover": "covers/counterfeit-gods.jpg", "sessions": [{"date": "2023-12-06", "day": "수", "round": 1, "href": "counterfeit-gods/2023-12-06/"}, {"date": "2024-01-17", "day": "수", "round": 2, "href": "counterfeit-gods/2024-01-17/"}]},
-{"slug": "money", "title": "", "author": "", "cover": "covers/money.jpg", "sessions": []}
+{"slug": "money", "title": "", "author": "", "cover": "covers/money.jpg", "sessions": []},
+{"slug": "zorba", "title": "그리스인 조르바", "author": "니코스 카잔차키스", "cover": "covers/zorba.jpg", "sessions": []}
 ];

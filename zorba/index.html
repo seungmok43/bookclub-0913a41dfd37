@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>그리스인 조르바 · BooKLove</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#FBF9F4;--surface:#F3EEE4;--ink:#23201B;--muted:#6B6459;--accent:#9A3B2E;--line:#E3DCCF;
+--wed:#3f6f63;--wed-soft:#e7f0ec;--fri:#8a6d1f;--fri-soft:#f4eeda;
+--serif:'Nanum Myeongjo',Georgia,'Apple SD Gothic Neo',serif;
+--sans:'Pretendard','Apple SD Gothic Neo','맑은 고딕',system-ui,sans-serif;
+/* 레거시 별칭 — 보존된 인라인 style이 v2 색으로 해석되도록 */
+--sub:#6B6459;--gold:#9A3B2E;--paper:#FBF9F4;--gold-soft:#F3EEE4;}
+*{box-sizing:border-box;margin:0;padding:0;} html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.8;font-size:18px;
+letter-spacing:-.003em;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+img{max-width:100%;height:auto;display:block;}
+.wrap{max-width:680px;margin:0 auto;padding:0 24px 100px;}
+a{color:inherit;}
+/* 상단 back */
+.top{padding:24px 0 0;}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);text-decoration:none;letter-spacing:.01em;}
+.back:hover{color:var(--accent);}
+/* 히어로 */
+.hero{padding:44px 0 30px;border-bottom:1px solid var(--line);margin-bottom:14px;text-align:center;}
+.hero .eyebrow{font-size:12px;letter-spacing:.26em;color:var(--accent);font-weight:700;text-transform:uppercase;}
+.hero h1{font-family:var(--serif);font-size:clamp(2rem,1.5rem+2.5vw,3rem);line-height:1.25;margin:16px 0 8px;font-weight:700;letter-spacing:-.01em;word-break:keep-all;text-wrap:balance;}
+.hero .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px;}
+.hero .chips span{background:#fff;border:1px solid var(--line);border-radius:22px;padding:5px 15px;font-size:13px;color:var(--muted);font-weight:600;}
+.hcover{margin:0 auto 24px;width:150px;}
+.hcover img{width:150px;height:auto;border-radius:6px;box-shadow:0 12px 30px rgba(80,60,30,.20);display:block;}
+@media(max-width:560px){.hcover{width:118px;}.hcover img{width:118px;}}
+/* toc-line(mom) */
+.toc-line{font-size:15px;color:var(--muted);margin:0 0 8px;padding:16px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;line-height:1.75;word-break:keep-all;}
+.toc-line b{color:var(--accent);font-weight:700;}
+/* thesis */
+.thesis{margin:40px 0;padding:28px 30px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;box-shadow:0 2px 14px rgba(120,100,60,.06);}
+.thesis .big{font-family:var(--serif);font-size:1.35rem;font-weight:700;line-height:1.55;margin:0 0 12px;word-break:keep-all;}
+.thesis p{margin:.6rem 0;color:#3f3a30;line-height:1.8;word-break:keep-all;}
+.verse{color:var(--accent);font-weight:700;}
+/* 섹션 / 챕터 헤더 */
+section{margin-top:56px;}
+.chap-head{display:flex;align-items:baseline;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line);}
+.chap-no{font-size:12px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--accent);padding:5px 12px;border-radius:6px;white-space:nowrap;}
+.chap-head h2{font-family:var(--serif);font-size:clamp(1.45rem,1.2rem+1.1vw,1.8rem);margin:0;font-weight:700;line-height:1.3;letter-spacing:-.01em;word-break:keep-all;}
+.round-head{border-bottom:2px solid var(--ink);}
+.round-head .chap-no{background:var(--ink);}
+/* 라벨 블록 */
+.block{margin:20px 0;padding:18px 22px 15px;border-radius:12px;border:1px solid var(--line);}
+.block .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 11px;border-radius:20px;margin-bottom:11px;color:#fff;}
+.block ul{margin:.3rem 0;padding-left:1.2rem;} .block li{margin:.5rem 0;line-height:1.75;word-break:keep-all;}
+.block p{margin:.5rem 0;line-height:1.8;word-break:keep-all;}
+.book{background:var(--wed-soft);} .book .tag{background:var(--wed);}
+.lead{background:#f5eae4;} .lead .tag{background:var(--accent);}
+.talk{background:#f5eae4;} .talk .tag{background:var(--accent);}
+.share{background:#eef0f3;} .share .tag{background:#5c6570;}
+strong{color:#1c1a15;font-weight:700;}
+.pull{color:var(--accent);font-weight:700;}
+/* 인용(money) */
+.quote{margin:22px 0;padding:6px 0 6px 24px;border-left:3px solid var(--accent);font-family:var(--serif);font-size:1.22rem;line-height:1.7;color:var(--ink);word-break:keep-all;}
+.quote b{color:var(--accent);}
+/* 표 */
+table{border-collapse:collapse;width:100%;margin:18px 0;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.7;}
+thead th{background:var(--surface);color:var(--ink);font-weight:700;}
+td b{color:#1c1a15;}
+/* 질문 박스 */
+.qbox{margin:16px 0;padding:18px 22px;background:var(--surface);border-radius:12px;border-left:3px solid var(--accent);}
+.qbox .qlab{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em;}
+.qbox p{margin:8px 0 0;line-height:1.8;word-break:keep-all;}
+.qlist{counter-reset:q;list-style:none;padding:0;margin:8px 0 0;}
+.qlist li{counter-increment:q;position:relative;padding:9px 0 9px 36px;margin:2px 0;line-height:1.7;word-break:keep-all;}
+.qlist li::before{content:counter(q);position:absolute;left:0;top:9px;width:24px;height:24px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;}
+/* 곁가지 그리드(mom) */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px;}
+.grid .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px 19px;}
+.grid .card h4{font-family:var(--serif);margin:0 0 7px;font-size:1.08rem;color:var(--accent);font-weight:700;}
+.grid .card p{margin:0;font-size:15px;color:#463f34;line-height:1.7;word-break:keep-all;}
+/* 강조 CTA 박스 */
+.pray{margin-top:18px;padding:22px 24px;background:linear-gradient(135deg,#7a4a2e,#9A3B2E);color:#fff;border-radius:12px;}
+.pray h4{font-family:var(--serif);margin:0 0 10px;font-size:1.15rem;font-weight:700;} .pray ul{margin:0;padding-left:1.2rem;} .pray li{margin:.5rem 0;opacity:.96;line-height:1.7;word-break:keep-all;}
+.next{margin-top:16px;padding:22px 24px;background:linear-gradient(135deg,#2f6f6a,#3f8a7f);color:#fff;border-radius:12px;}
+.next h4{font-family:var(--serif);margin:0 0 7px;font-size:1.15rem;font-weight:700;} .next p{margin:0;opacity:.95;font-size:15px;line-height:1.7;word-break:keep-all;}
+.disc{font-size:13px;color:var(--muted);margin-top:20px;padding:13px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;line-height:1.7;}
+/* 푸터 */
+footer{margin-top:80px;padding:40px 0 20px;border-top:1px solid var(--line);text-align:center;}
+.foot-mark{font-family:var(--serif);font-size:18px;color:var(--ink);}
+.priv{margin-top:10px;font-size:13px;color:#9a9488;}
+@media(max-width:560px){body{font-size:16px;}.grid{grid-template-columns:1fr;}.thesis{padding:22px 20px;}}
+</style><!-- og:start -->
+<meta property="og:site_name" content="BooKLove">
+<meta property="og:type" content="article">
+<meta property="og:title" content="그리스인 조르바 · BooKLove">
+<meta property="og:description" content="알렉시스 조르바의 삶과 행적">
+<meta property="og:image" content="https://seungmok43.github.io/bookclub-0913a41dfd37/covers/zorba.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- og:end -->
+<style id="bklink">.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.top .rvl{font-size:.85rem;font-weight:700;color:#8C2F39;text-decoration:none;border:1px solid #8C2F39;border-radius:999px;padding:6px 12px;white-space:nowrap}</style>
+<!-- v2:head -->
+<link rel="stylesheet" href="../v2/bookpage.css">
+<script src="../v2/gate.js"></script>
+<!-- /v2:head -->
+</head><body><div class="wrap">
+<div class="top"><a class="back" href="../">← BooKLove 목록</a><a class="rvl" href="../#/book/zorba">이 책 서평 보기·남기기</a></div>
+<div class="hero"><div class="eyebrow">BooKLove · 그리스인 조르바</div>
+<div class="hcover"><img src="../covers/zorba.jpg" alt="그리스인 조르바 표지"></div>
+<h1>그리스인 조르바</h1>
+<div class="chips"><span>니코스 카잔차키스 지음</span><span>유재원 옮김</span><span>문학과지성사</span></div></div>
+<footer><div class="foot-mark">BooKLove</div><div class="priv">제작 · 안나간성도</div></footer>
+</div></body></html>
