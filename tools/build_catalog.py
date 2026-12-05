@@ -18,7 +18,7 @@ import datetime, glob, json, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_META = os.path.join(ROOT, '..', '..', '북클럽-웹', 'sessions_rich')
 META_DIR = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_META
-SKIP = {'community', 'assets', 'covers', 'docs', 'supabase', 'tools', '_pv'}
+SKIP = {'community', 'assets', 'covers', 'docs', 'supabase', 'tools', '_pv', 'v1', 'v2'}
 DAYS = '월화수목금토일'
 
 tracked = subprocess.run(['git', 'ls-files'], cwd=ROOT, capture_output=True,
