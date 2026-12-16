@@ -51,6 +51,24 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addCopy); else addCopy();
 
+  // Visit counts (supabase/migrate_07_visits.sql): a number per page and each member's last visit day.
+  // Who read which page is never stored. Silent when it fails.
+  function countVisit() {
+    var a = acct(); if (!a || location.protocol !== 'https:') return;
+    var base = new URL(ROOT).pathname, day = new Date().toDateString(), fresh = false, last = null;
+    function send() {
+      var p = location.pathname; if (p.indexOf(base) !== 0) return;
+      p = '/' + p.slice(base.length).replace(/index\.html$/, '');
+      var m = /^#\/([a-z-]+)(?:\/([a-z0-9-]+))?/.exec(location.hash);
+      if (m && /^\/(v2\/)?$/.test(p)) p = '/app/' + m[1] + '/' + (m[2] ? m[2] + '/' : '');   // screens of the home app
+      if (p === last) return; last = p;
+      try { fresh = localStorage.getItem('blk_day_main') !== day; if (fresh) localStorage.setItem('blk_day_main', day); } catch (e) { }
+      rpc('m_track', { p_token: a.t, p_site: 'main', p_path: p, p_new: fresh }).catch(function () { });
+    }
+    send(); window.addEventListener('hashchange', send);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', countVisit); else countVisit();
+
   if (acct()) return;
   var de = document.documentElement;
   de.classList.add('blk-gate');
@@ -167,7 +185,7 @@
     });
     var box = el('div', { id: 'blk-gate', role: 'main' }, [el('div', { class: 'gx' }, [
       el('p', { class: 'br' }, ['BooKLove']), el('p', { class: 'tl' }, ['책으로 삶을 읽는 북클럽 멤버 공간입니다.']),
-      lf, rf, sw, el('p', { class: 'ft' }, ['한 번 로그인하면 이 기기에서는 로그아웃할 때까지 다시 묻지 않습니다.']), el('p', { class: 'cp' }, [C1])])]);
+      lf, rf, sw, el('p', { class: 'ft' }, ['한 번 로그인하면 이 기기에서는 로그아웃할 때까지 다시 묻지 않습니다. 마지막으로 들어온 날이 기록되며, 무엇을 읽었는지는 기록하지 않습니다.']), el('p', { class: 'cp' }, [C1])])]);
     document.body.insertBefore(box, document.body.firstChild);
   }
   if (document.body) build(); else document.addEventListener('DOMContentLoaded', build);

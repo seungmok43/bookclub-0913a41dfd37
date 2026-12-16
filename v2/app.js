@@ -677,7 +677,7 @@
     var revBox = h('div', null, h('p', { class: 'empty' }, '불러오는 중…'));
     add(root, [h('h2', { class: 'sec' }, '출석'), attBox, h('h2', { class: 'sec' }, '내가 쓴 서평'), revBox]);
     myAtt().then(function (r) {
-      if (r && r.ok && r.is_host) hostApprovals(root);
+      if (r && r.ok && r.is_host) { hostApprovals(root); hostStats(root); }
       attBox.textContent = '';
       if (r && r.error === 'missing') { add(attBox, h('p', { class: 'empty' }, '출석체크는 준비 중입니다.')); return; }
       if (!r || !r.ok) { add(attBox, h('p', { class: 'empty' }, ERR[r && r.error] || ERR.network)); return; }
@@ -726,6 +726,26 @@
         })));
       }
       draw(r.rows || []);
+    });
+  }
+  // 방문 기록 (hosts only; needs supabase/migrate_07_visits.sql — hidden until then)
+  function hostStats(root) {
+    rpc('m_host_stats', { p_token: ACC.t }).then(function (r) {
+      if (!r || !r.ok) return;
+      var SITE = { main: '북클럽', tue: '화요 저녁 북클럽' }, SCREEN = { library: '책 목록', reviews: '서평', account: '내 계정', book: '책 소개' };
+      function nm(p) {
+        if (p.site === 'tue') return '화요 · ' + (p.path === '/' ? '처음 화면' : p.path.replace(/\//g, ' ').trim() + ' 모임');
+        var s = p.path.split('/').filter(Boolean); if (!s.length) return '처음 화면';
+        if (s[0] === 'app') return s[1] === 'book' && s[2] ? ((BY[s[2]] || { title: s[2] }).title + ' 소개') : (SCREEN[s[1]] || s[1]);
+        return (BY[s[0]] ? BY[s[0]].title : s[0]) + (s[1] ? ' · ' + s[1].replace(/-/g, '.') : '');
+      }
+      function line(a, b) { return h('div', { style: 'display:flex;justify-content:space-between;gap:16px;padding:10px 2px;border-bottom:1px solid rgba(128,128,128,.22)' }, h('span', null, a), h('b', { style: 'white-space:nowrap' }, String(b))); }
+      add(root, [h('h2', { class: 'sec' }, '방문 기록'), h('p', { class: 'secline' }, '진행자에게만 보입니다. 누가 무엇을 읽었는지는 기록하지 않습니다.')]);
+      add(root, r.sites.map(function (s) { return line(SITE[s.site], '오늘 ' + s.today + ' · 7일 ' + s.week + ' · 전체 ' + s.total); }));
+      add(root, h('p', { class: 'secline', style: 'margin-top:8px' }, '한 기기를 하루에 한 번만 셉니다. 진행자가 들어온 것은 세지 않습니다.'));
+      if (r.pages.length) { add(root, h('h2', { class: 'sec' }, '많이 본 기록 (최근 30일)')); add(root, r.pages.map(function (p) { return line(nm(p), p.views); })); }
+      add(root, h('h2', { class: 'sec' }, '마지막으로 들어온 날'));
+      add(root, r.members.map(function (m) { return line(m.name, m.last_seen_at ? dot(new Date(new Date(m.last_seen_at).getTime() + 324e5).toISOString().slice(0, 10)) : '기록 전'); }));
     });
   }
   function viewReviews(root) {
