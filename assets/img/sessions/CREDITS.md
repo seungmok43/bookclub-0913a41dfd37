@@ -62,3 +62,10 @@ All photos from Unsplash (https://unsplash.com), used under the Unsplash License
 - `zb1211-2.jpg` - Fiona Smallwood - https://unsplash.com/photos/T64_Ysj_EMQ
 - `zb1211-3.jpg` - Vlad Patana - https://unsplash.com/photos/jxl3NJ73LZI
 
+## into-the-quiet/2026-12-18
+
+- `iq1218-hero.jpg` - Samuel Girven - https://unsplash.com/photos/774AD-L12ro
+- `iq1218-1.jpg` - Steve A Johnson - https://unsplash.com/photos/TnjzgonRFPU
+- `iq1218-2.jpg` - Michał Bożek - https://unsplash.com/photos/RcxR1aLw8X0
+- `iq1218-3.jpg` - Robert Katzki - https://unsplash.com/photos/RRZMl-lOUmU
+
