@@ -22,6 +22,7 @@
     invalid_input: '입력한 내용을 다시 확인해 주세요.',
     pending_approval: '가입 신청이 접수되었습니다. 목사님 승인 후 로그인할 수 있습니다.',
     not_approved: '가입이 승인되지 않았습니다. 모임 진행자에게 문의해 주세요.',
+    not_found: '글을 찾을 수 없습니다. 지워졌을 수 있습니다.',
     not_host: '진행자만 할 수 있습니다.',
     network: '연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.'
   };
@@ -392,7 +393,7 @@
   // ---------- rows ----------
   function bookRow(b) {
     return h('a', { class: 'row', href: '#/book/' + b.slug }, cover(b),
-      h('div', null, h('div', { class: 't' }, b.title), h('div', { class: 'h' }, b.hook)));
+      h('div', null, h('div', { class: 't' }, b.title), h('div', { class: 'h' }, b.hook || (GR.forWhom || {})[b.slug] || '')));
   }
   function dayCls(d) { return d === '수' ? 'd-wed' : d === '금' ? 'd-fri' : d === '화' ? 'd-tue' : 'd-etc'; }
   function sessionRow(x, showBook) {
@@ -756,16 +757,129 @@
     reviews().then(function (rows) { revInto(box, rows, 0, true); });
   }
 
+  // ---------- 나눔 (board) ----------
+  // Tables posts / comments and the RPCs m_add_post, m_edit_post, m_add_comment, m_delete (migrate_02_accounts.sql).
+  function when(t) {
+    var d = new Date(new Date(t).getTime() + 9 * 3600e3), z = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getUTCFullYear() + '.' + z(d.getUTCMonth() + 1) + '.' + z(d.getUTCDate());
+  }
+  function posts() {
+    return api('/rest/v1/posts?select=id,title,body,nickname,created_at,comments(count)&order=created_at.desc&limit=300').catch(function () { return null; });
+  }
+  function post(id) {
+    var q = encodeURIComponent(id);
+    return Promise.all([
+      api('/rest/v1/posts?select=id,title,body,nickname,member_id,created_at,updated_at&id=eq.' + q),
+      api('/rest/v1/comments?select=id,body,nickname,member_id,created_at&order=created_at.asc&post_id=eq.' + q)
+    ]).then(function (r) { return { p: r[0][0] || null, cs: r[1] }; }, function () { return null; });
+  }
+  function isMine(x) { return !!(ACC && x.member_id && x.member_id === ACC.id); }
+  function delAsk(kind, id, ask, done) {
+    var box = h('span', { class: 'cundo' });
+    function idle() { box.textContent = ''; add(box, h('button', { class: 'ulnk', type: 'button', onclick: sure }, '지우기')); }
+    function sure() {
+      box.textContent = '';
+      var msg = h('span', { class: 'msg err', role: 'status' });
+      var yes = h('button', { class: 'uq yes', type: 'button' }, '지우기'), no = h('button', { class: 'uq', type: 'button', onclick: idle }, '그대로 두기');
+      yes.addEventListener('click', function () {
+        yes.disabled = no.disabled = true;
+        rpc('m_delete', { p_token: ACC.t, p_kind: kind, p_id: id }).then(function (r) {
+          if (r && r.ok) { done(); return; }
+          yes.disabled = no.disabled = false; msg.textContent = ERR[r && r.error] || ERR.network;
+        });
+      });
+      add(box, [h('span', { class: 'uqt' }, ask), yes, no, msg]);
+    }
+    idle(); return box;
+  }
+  function postForm(p, done, cancel) {
+    var title = h('input', { maxlength: '60', placeholder: '제목' }), body = h('textarea', { maxlength: '4000', placeholder: '나누고 싶은 이야기' });
+    if (p) { title.value = p.title; body.value = p.body; }
+    var msg = h('div', { class: 'msg', role: 'status' }), btn = h('button', { class: 'btn', type: 'submit' }, p ? '고친 내용 저장' : '올리기');
+    var f = h('form', { class: 'fm', novalidate: true },
+      h('div', { class: 'secline', style: 'margin:0' }, h('b', null, ACC.name), ' 이름으로 올립니다.'),
+      h('label', null, '제목', title), h('label', null, '내용', body),
+      h('div', { class: 'pbtn' }, btn, h('button', { class: 'btn ghost', type: 'button', onclick: cancel }, '취소')), msg);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      run(btn, msg, function () { return !title.value.trim() ? '제목을 적어 주세요.' : !body.value.trim() ? '내용을 적어 주세요.' : null; },
+        function () {
+          var d = { p_token: ACC.t, p_title: title.value.trim(), p_body: body.value.trim() };
+          if (p) d.p_id = p.id;
+          return rpc(p ? 'm_edit_post' : 'm_add_post', d);
+        }, done);
+    });
+    return f;
+  }
+  function viewShare(root) {
+    add(root, [h('h1', { class: 'pg' }, '나눔'),
+      h('p', { class: 'sub' }, '책을 읽으며 든 생각과 마음에 남은 문장을 편하게 나눠 주세요. 나와 다른 사람의 개인 사정은 적지 않습니다.')]);
+    var wb = h('button', { class: 'btn', type: 'button' }, '글쓰기'), slot = h('div'), list = h('div', null, h('p', { class: 'empty' }, '불러오는 중…'));
+    function shut() { slot.textContent = ''; wb.hidden = false; }
+    wb.addEventListener('click', function () {
+      wb.hidden = true;
+      add(slot, ACC ? postForm(null, function () { shut(); load(); }, shut) : accountForms(function () { route(); }));
+      var i = slot.querySelector('input'); if (i) i.focus();
+    });
+    add(root, [h('div', { class: 'pbtn', style: 'margin-bottom:14px' }, wb), slot, list]);
+    function load() {
+      posts().then(function (rows) {
+        list.textContent = '';
+        if (!rows) { add(list, h('p', { class: 'empty' }, ERR.network)); return; }
+        if (!rows.length) { add(list, h('p', { class: 'empty' }, '아직 나눔 글이 없습니다. 첫 이야기를 들려주세요.')); return; }
+        rows.forEach(function (p) {
+          var n = p.comments && p.comments[0] ? p.comments[0].count : 0;
+          add(list, h('a', { class: 'rv pl', href: '#/post/' + encodeURIComponent(p.id) }, h('div', { class: 'one' }, p.title),
+            h('div', { class: 'body' }, p.body.length > 90 ? p.body.slice(0, 90) + '…' : p.body),
+            h('div', { class: 'meta' }, p.nickname + ' · ' + when(p.created_at) + ' · 댓글 ' + n)));
+        });
+      });
+    }
+    load();
+  }
+  function viewPost(root, id) {
+    add(root, h('a', { class: 'more', href: '#/share' }, '← 나눔'));
+    var box = h('div', null, h('p', { class: 'empty' }, '불러오는 중…')); add(root, box);
+    function load() {
+      post(id).then(function (r) {
+        box.textContent = '';
+        if (!r || !r.p) { add(box, h('p', { class: 'empty' }, r ? ERR.not_found : ERR.network)); return; }
+        var p = r.p;
+        var art = h('article', { class: 'rv post' }, h('h1', { class: 'pg' }, p.title),
+          h('div', { class: 'meta' }, p.nickname + ' · ' + when(p.created_at) + (p.updated_at ? ' · 고침' : '')), h('div', { class: 'body' }, p.body),
+          isMine(p) ? h('div', { class: 'cundo' }, h('button', { class: 'ulnk', type: 'button', onclick: function () { art.replaceWith(postForm(p, load, load)); } }, '고치기'),
+            delAsk('post', p.id, '글과 댓글을 모두 지울까요?', function () { location.hash = '#/share'; })) : null);
+        add(box, [art, h('h2', { class: 'sec' }, '댓글 ' + r.cs.length)]);
+        r.cs.forEach(function (c) {
+          add(box, h('div', { class: 'rv' }, h('div', { class: 'meta' }, c.nickname + ' · ' + when(c.created_at)), h('div', { class: 'body' }, c.body),
+            isMine(c) ? delAsk('comment', c.id, '댓글을 지울까요?', load) : null));
+        });
+        if (!ACC) { add(box, accountForms(function () { route(); })); return; }
+        var t = h('textarea', { maxlength: '1000', placeholder: '따뜻한 한마디를 남겨 주세요' }), msg = h('div', { class: 'msg', role: 'status' }), b = h('button', { class: 'btn', type: 'submit' }, '댓글 달기');
+        var f = h('form', { class: 'fm', novalidate: true }, h('label', null, '댓글', t), h('div', null, b), msg);
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          run(b, msg, function () { return t.value.trim() ? null : '댓글 내용을 적어 주세요.'; },
+            function () { return rpc('m_add_comment', { p_token: ACC.t, p_post_id: p.id, p_body: t.value.trim() }); }, load);
+        });
+        add(box, f);
+      });
+    }
+    load();
+  }
+
   // ---------- router ----------
   function route() {
     var parts = location.hash.replace(/^#\/?/, '').split('/').map(function (x) { try { return decodeURIComponent(x); } catch (e) { return x; } });
     var root = document.getElementById('app'); root.textContent = ''; attPainters = []; hintPainters = [];
     closeSheet();
-    var tab = parts[0] === 'library' || parts[0] === 'book' ? 'library' : parts[0] === 'reviews' ? 'reviews' : parts[0] === 'account' ? 'account' : 'home';
+    var tab = parts[0] === 'library' || parts[0] === 'book' ? 'library' : parts[0] === 'reviews' ? 'reviews' : parts[0] === 'share' || parts[0] === 'post' ? 'share' : parts[0] === 'account' ? 'account' : 'home';
     [].forEach.call(document.querySelectorAll('[data-tab]'), function (a) { a.classList.toggle('on', a.getAttribute('data-tab') === tab); });
     if (parts[0] === 'library') viewLibrary(root, parts[1] === 'date');
     else if (parts[0] === 'book') viewBook(root, parts[1], parts[2] === 'write');
     else if (parts[0] === 'reviews') viewReviews(root);
+    else if (parts[0] === 'share') viewShare(root);
+    else if (parts[0] === 'post') viewPost(root, parts[1]);
     else if (parts[0] === 'account') viewAccount(root);
     else viewHome(root);
     if (!(parts[0] === 'book' && parts[2] === 'write')) window.scrollTo(0, 0);

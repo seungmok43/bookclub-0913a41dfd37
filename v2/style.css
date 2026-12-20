@@ -22,7 +22,7 @@ a{color:inherit}
 @media(max-width:700px){
  .menu{display:none}
  body{padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom))}
- .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;
   background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
  .tabbar a{height:var(--tabh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   text-decoration:none;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:-.02em}
@@ -226,3 +226,10 @@ h2.sec.first{margin-top:18px}
 .ih-ic svg{width:24px;height:24px}
 .ih-go{margin-top:10px}
 @media(max-width:699px){.lh-in{bottom:82px}.lh-ft{padding-bottom:0}.lh-cp{flex-basis:100%}}
+
+/* 나눔 */
+a.rv.pl{display:block;text-decoration:none}a.rv.pl .one{font-weight:700}a.rv.pl .meta{margin-top:6px}
+.rv.post{padding:6px 18px 16px}.rv.post .body{font-size:1.0625rem;margin-top:12px;overflow-wrap:anywhere}.rv .body{overflow-wrap:anywhere}
+.pbtn{display:flex;gap:8px;flex-wrap:wrap}.pbtn [hidden]{display:none}
+@media(max-width:400px){.tabbar a{font-size:12px;letter-spacing:-.05em}}
+.cundo .cundo{margin-top:0}
