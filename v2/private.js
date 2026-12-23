@@ -69,6 +69,50 @@
     }
     box.appendChild(w);
   }
+  // ---------- photos (encrypted files next to the record page) ----------
+  // body_html may carry <section class="photos" data-photokey="BASE64 AES-256 key" data-photos="name:w:h,…|…">.
+  // Each p/NAME.bin is 12-byte IV + AES-GCM ciphertext of a JPEG; the key exists only in the server's record,
+  // so the files in the site are unreadable without a permitted login. "|" separates groups: one photo shows large,
+  // a group of several becomes a swipe row.
+  function b64bytes(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function photos(sec) {
+    var k = sec.getAttribute('data-photokey') || '', spec = sec.getAttribute('data-photos') || '';
+    sec.removeAttribute('data-photokey');
+    var C = window.crypto && window.crypto.subtle;
+    if (!C || !k || !spec) { sec.remove(); return; }
+    var base = new URL('p/', location.href), jobs = [];
+    var keyP = C.importKey('raw', b64bytes(k), { name: 'AES-GCM' }, false, ['decrypt']);
+    spec.split('|').forEach(function (g) {
+      var items = g.split(',').map(function (x) { var p = x.split(':'); return { n: p[0], w: +p[1], h: +p[2] }; })
+        .filter(function (x) { return /^[0-9a-f]{16}$/.test(x.n) && x.w > 0 && x.h > 0; });
+      if (!items.length) return;
+      var many = items.length > 1, row = el('div', many ? 'ph-row' : 'ph-one');
+      items.forEach(function (x) {
+        var s = el('div', 'ph-s'); s.style.aspectRatio = x.w + ' / ' + x.h;
+        row.appendChild(s);
+        jobs.push(fetch(new URL(x.n + '.bin', base).href).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+          .then(function (buf) { return keyP.then(function (key) { return C.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, key, buf.slice(12)); }); })
+          .then(function (jpg) {
+            var img = document.createElement('img'); img.alt = ''; img.width = x.w; img.height = x.h;
+            img.src = URL.createObjectURL(new Blob([jpg], { type: 'image/jpeg' }));
+            s.appendChild(img); s.classList.add('on');
+          }, function () { s.remove(); }));
+      });
+      sec.appendChild(row);
+      if (many) {
+        var dots = el('div', 'ph-dots'); dots.setAttribute('aria-hidden', 'true');
+        items.forEach(function (_, i) { dots.appendChild(el('span', i ? '' : 'on')); });
+        sec.appendChild(dots);
+        row.addEventListener('scroll', function () {
+          var kids = row.children, best = 0, mid = row.scrollLeft + row.clientWidth / 2;
+          for (var i = 0; i < kids.length; i++) if (Math.abs(kids[i].offsetLeft + kids[i].offsetWidth / 2 - mid) < Math.abs(kids[best].offsetLeft + kids[best].offsetWidth / 2 - mid)) best = i;
+          [].forEach.call(dots.children, function (d, i) { d.className = i === best ? 'on' : ''; });
+        }, { passive: true });
+      }
+    });
+    Promise.all(jobs.map(function (j) { return j.catch(function () {}); })).then(function () { if (!sec.querySelector('img')) sec.remove(); });
+  }
+
   function record(box) {
     var a = acct(), slug = box.getAttribute('data-slug');
     if (!a) { gentle(box, false); return; }
@@ -77,6 +121,7 @@
       if (!r || !r.ok || !r.body_html) { gentle(box, !(r && r.error === 'login_required')); return; }
       box.textContent = '';
       box.appendChild(clean(r.body_html));
+      [].forEach.call(box.querySelectorAll('section.photos[data-photokey]'), photos);
       if (r.title) document.title = r.title + ' · BooKLove';
       document.dispatchEvent(new CustomEvent('blk:private-record', { detail: { slug: slug } }));
       var t = document.createElement('script'); t.src = ROOT + 'v2/toc.js'; document.body.appendChild(t);   // 목차 from the record's headings
