@@ -24,6 +24,7 @@
     not_approved: '가입이 승인되지 않았습니다. 모임 진행자에게 문의해 주세요.',
     not_found: '글을 찾을 수 없습니다. 지워졌을 수 있습니다.',
     not_host: '진행자만 할 수 있습니다.',
+    own_review: '내 서평에는 남길 수 없습니다.',
     network: '연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.'
   };
 
@@ -45,7 +46,7 @@
   function lget(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lset(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) { } }
   var ACC = (function () { try { var a = JSON.parse(lget(ACC_KEY)); return a && a.t && a.id ? a : null; } catch (e) { return null; } })();
-  function setAcc(a) { ACC = a; attCache = null; lset(ACC_KEY, a ? JSON.stringify(a) : ''); }
+  function setAcc(a) { ACC = a; attCache = null; rxMine = null; lset(ACC_KEY, a ? JSON.stringify(a) : ''); }
   function cleanName(v) { return (v || '').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX); }
   function dot(d) { return d.replace(/-/g, '.'); }
   function stars(n) { n = Math.round(n); return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); }
@@ -374,6 +375,59 @@
     return box;
   }
 
+  // ---------- reactions on reviews (이모티콘 다섯 개) ----------
+  // Needs supabase/migrate_08_review_reactions.sql. Until it exists the RPCs answer 404 ('missing') and no bar is drawn.
+  // Counts are public (review_reactions_counts); a member's own choices come from m_my_review_reactions(token);
+  // a tap toggles at once on screen and is rolled back if the server says no.
+  var REACT = [['heart', '❤️', '좋아요'], ['amen', '🙏', '아멘'], ['clap', '👏', '박수'], ['bulb', '💡', '깨달음'], ['tear', '😢', '공감']];
+  var rxCount = null, rxMine = null;   // promises → { 'reviewId:key': n } / { 'reviewId:key': true } (null = not available)
+  function rxLoad() {
+    if (!LIVE) return Promise.resolve(null);
+    if (!rxCount) rxCount = rpc('review_reactions_counts', {}).then(function (j) {
+      if (!Array.isArray(j)) return null;
+      var m = {}; j.forEach(function (x) { m[x.review_id + ':' + x.reaction] = x.n; }); return m;
+    });
+    if (!rxMine) rxMine = ACC ? rpc('m_my_review_reactions', { p_token: ACC.t }).then(function (j) {
+      var m = {}; if (j && j.ok) (j.rows || []).forEach(function (x) { m[x.review_id + ':' + x.reaction] = true; }); return m;
+    }) : Promise.resolve({});
+    return Promise.all([rxCount, rxMine]).then(function (a) { return a[0] ? { n: a[0], me: a[1] || {} } : null; });
+  }
+  function rxBar(r) {
+    var bar = h('div', { class: 'rx', role: 'group', 'aria-label': '서평에 마음 남기기' }), note = h('p', { class: 'rxn', hidden: true });
+    var own = !!(ACC && r.member_id && r.member_id === ACC.id);
+    rxLoad().then(function (st) {
+      if (!st) { bar.remove(); note.remove(); return; }
+      REACT.forEach(function (x) {
+        var k = r.id + ':' + x[0], cnt = h('span', { class: 'n' });
+        var b = h('button', { type: 'button', class: 'rxb', title: x[2] }, h('span', { class: 'e', 'aria-hidden': 'true' }, x[1]), cnt);
+        function paint() {
+          var n = st.n[k] || 0, on = !!st.me[k];
+          cnt.textContent = n ? String(n) : '';
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          b.setAttribute('aria-label', x[2] + (n ? ' ' + n : '') + (on ? ', 남김' : ''));
+        }
+        paint();
+        if (own) { b.disabled = true; b.title = x[2] + ' · ' + ERR.own_review; }
+        b.addEventListener('click', function () {
+          note.hidden = true;
+          if (!ACC) { note.textContent = '로그인하면 마음을 남길 수 있습니다.'; note.hidden = false; return; }
+          if (b.dataset.busy) return;
+          var was = !!st.me[k], before = st.n[k] || 0;
+          st.me[k] = !was; st.n[k] = Math.max(0, before + (was ? -1 : 1)); paint();   // optimistic
+          b.dataset.busy = '1';
+          rpc('m_toggle_review_reaction', { p_token: ACC.t, p_review_id: r.id, p_reaction: x[0] }).then(function (res) {
+            delete b.dataset.busy;
+            if (res && res.ok) { st.me[k] = !!res.on; st.n[k] = res.n; paint(); return; }
+            st.me[k] = was; st.n[k] = before; paint();                                  // roll back
+            note.textContent = ERR[res && res.error] || ERR.network; note.hidden = false;
+          });
+        });
+        add(bar, b);
+      });
+    });
+    return [bar, note];
+  }
+
   function revCard(r, withBook, short) {
     var b = BY[r.book_slug];
     return h('div', { class: 'rv' },
@@ -381,7 +435,8 @@
       h('div', { class: 'st', 'aria-label': r.rating + '점' }, stars(r.rating)),
       h('div', { class: 'one' }, r.one_liner || ''),
       r.body && !short ? h('div', { class: 'body' }, r.body) : null,
-      h('div', { class: 'meta' }, (r.nickname || '') + ' · ' + dot((r.created_at || '').slice(0, 10))));
+      h('div', { class: 'meta' }, (r.nickname || '') + ' · ' + dot((r.created_at || '').slice(0, 10))),
+      short || !r.id ? null : rxBar(r));
   }
   function revInto(box, rows, n, withBook) {
     box.textContent = '';
@@ -583,7 +638,7 @@
     var wbtn = h('button', { class: 'btn ghost', type: 'button' }, '서평 남기기');
     add(root, [head, sum, h('div', null, wbtn), writeBox, list]);
     function load() {
-      revCache = null;
+      revCache = null; rxCount = null; rxMine = null;
       reviews().then(function (rows) {
         var mine = rows ? rows.filter(function (r) { return r.book_slug === slug; }) : null;
         if (mine) {
