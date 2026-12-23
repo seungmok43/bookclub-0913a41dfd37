@@ -5,12 +5,12 @@
      Authorization / apikey header, and any URL that mentions a token. Those always go to the network.
    - Pages (HTML): network first, cached copy when offline. Other files: cached copy at once, refreshed behind.
    - Bump VERSION to drop old caches (cleaned on activate). */
-var VERSION = 'blk-v4-20261223g';
+var VERSION = 'blk-v4-20261223h';
 var SHELL = [
-  './', 'v2/style.css?v=20261223g', 'v2/app.js?v=20261223g', 'v2/data.js?v=20261223b', 'v2/groups.js?v=20261220a', 'v2/gate.js',
+  './', 'v2/style.css?v=20261223h', 'v2/app.js?v=20261223h', 'v2/data.js?v=20261223b', 'v2/groups.js?v=20261220a', 'v2/gate.js',
   'v2/session.css', 'v2/session.js', 'v2/toc.js', 'community/config.js', 'community/pagecomments.js',
   'manifest.webmanifest', 'assets/icons/icon-192.png', 'assets/img/hero-library-900.jpg', 'assets/img/hero-xmas-900.jpg', 'assets/img/season-candle-900.jpg',
-  'covers/faith-again.jpg', 'covers/what-we-believe.jpg', 'season.css?v=20261223g', 'season.js?v=20261223g'
+  'covers/faith-again.jpg', 'covers/what-we-believe.jpg', 'season.css?v=20261223h', 'season.js?v=20261223h'
 ];
 var FONT_HOSTS = ['cdn.jsdelivr.net', 'fastly.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 

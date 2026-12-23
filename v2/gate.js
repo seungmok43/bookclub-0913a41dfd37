@@ -19,8 +19,8 @@
     var t = q ? q[1] : new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
     if (!(t >= '2026-12-23' && t <= '2027-01-06') || !document.head) return;
     document.documentElement.classList.add('xmas');
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = ROOT + 'season.css?v=20261223g'; document.head.appendChild(l);
-    var s = document.createElement('script'); s.src = ROOT + 'season.js?v=20261223g'; document.head.appendChild(s);
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = ROOT + 'season.css?v=20261223h'; document.head.appendChild(l);
+    var s = document.createElement('script'); s.src = ROOT + 'season.js?v=20261223h'; document.head.appendChild(s);
   })();
   /* season:end */
 

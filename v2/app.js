@@ -407,9 +407,10 @@
           b.setAttribute('aria-label', x[2] + (n ? ' ' + n : '') + (on ? ', 남김' : ''));
         }
         paint();
-        if (own) { b.disabled = true; b.title = x[2] + ' · ' + ERR.own_review; }
+        if (own) b.setAttribute('aria-disabled', 'true');   // inert look; a tap only explains (no server call)
         b.addEventListener('click', function () {
           note.hidden = true;
+          if (own) { note.textContent = ERR.own_review; note.hidden = false; return; }
           if (!ACC) { note.textContent = '로그인하면 마음을 남길 수 있습니다.'; note.hidden = false; return; }
           if (b.dataset.busy) return;
           var was = !!st.me[k], before = st.n[k] || 0;

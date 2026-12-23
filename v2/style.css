@@ -264,5 +264,6 @@ a.rv.pl{display:block;text-decoration:none}a.rv.pl .one{font-weight:700}a.rv.pl 
 .rxb .n:empty{display:none}
 .rxb[aria-pressed="true"]{background:var(--surface);border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .rxb:active{transform:translateY(1px)}
-.rxb:disabled{cursor:default;opacity:1;background:transparent}
+.rxb:disabled,.rxb[aria-disabled="true"]{cursor:default;opacity:1;background:transparent}
+.rxb[aria-disabled="true"]:active{transform:none}
 .rxn{font-size:.875rem;color:var(--muted);margin-top:6px}
