@@ -5,7 +5,7 @@ window.V2_DATA = {
 "slug": "into-the-quiet",
 "title": "콰이어트 루틴",
 "author": "존 마크 코머",
-"cover": "",
+"cover": "covers/into-the-quiet.jpg",
 "tone": "",
 "days": [
 "금"
