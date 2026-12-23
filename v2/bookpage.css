@@ -6,3 +6,25 @@ a.back,a.rvl,a.slink{display:inline-flex;align-items:center;min-height:44px}
 a.back{padding:0 14px;border:1px solid var(--line,#E3DCCF);border-radius:22px;background:#fff;color:var(--ink,#23201B);font-size:15px}
 a.rvl{padding:0 14px!important;font-size:14px!important}
 .foot-note,.priv{color:#6B6459!important}
+/* session chips are buttons into the meeting records (owner 2026-12-23) */
+.chips a.sc{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:22px;background:#fff;
+  border:1px solid var(--line,#E3DCCF);color:var(--ink,#23201B);font-size:13px;font-weight:600;text-decoration:none;
+  box-shadow:0 1px 2px rgba(60,40,20,.08);-webkit-tap-highlight-color:transparent;transition:transform .1s,background .1s}
+.chips a.sc::after{content:"›";font-size:16px;line-height:1;color:var(--accent,#8C2F39)}
+.chips a.sc:hover{border-color:var(--accent,#8C2F39)}
+.chips a.sc:active{transform:translateY(1px);background:var(--surface,#F3EEE4);box-shadow:none}
+.hero .chips .sc-none,.hero .chips .sc-next{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;
+  background:transparent;border:1px dashed var(--line,#E3DCCF);color:var(--muted,#6B6459);font-size:13px;font-weight:600}
+/* a book read by two clubs: one group per club */
+.chips.grouped{display:flex;flex-direction:column;align-items:stretch;gap:14px;max-width:520px;margin-left:auto;margin-right:auto;text-align:left}
+.chips.grouped .cgh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.hero .chips.grouped .cgh .b{border:0;font-size:13px;font-weight:700;border-radius:10px;padding:2px 10px}
+.chips.grouped .cgh .b.w{background:var(--wed-soft,#e7f0ec);color:var(--wed,#3f6f63)}
+.chips.grouped .cgh .b.t{background:var(--tue-soft,#e8eef6);color:var(--tue,#3d5a80)}
+.hero .chips.grouped .cgn{font-size:13px;color:var(--muted,#6B6459);background:none;border:0;padding:0;border-radius:0}
+.chips.grouped .cgl{display:flex;flex-wrap:wrap;gap:8px}
+.chips.grouped .cgl > *{background:#fff;border:1px solid var(--line,#E3DCCF);padding:0 14px}
+.hero .chips.grouped .cgl > .sc-next{background:transparent;border-style:dashed}
+h3.tlg{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--muted,#6B6459);margin:26px 0 -6px}
+h3.tlg .b{font-size:13px;font-weight:700;border-radius:10px;padding:2px 10px}
+h3.tlg .b.w{background:var(--wed-soft,#e7f0ec);color:var(--wed,#3f6f63)}h3.tlg .b.t{background:var(--tue-soft,#e8eef6);color:var(--tue,#3d5a80)}

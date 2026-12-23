@@ -23,19 +23,64 @@
 @keyframes xm-fall{from{transform:translateY(-40px)}to{transform:translateY(340px)}}
 @media (prefers-reduced-motion:reduce){.xmas .xm-snow i{animation:none;opacity:.35}}
 
-/* home accents (이번 주 모임 cards): soft trims per club, the next meeting as a small gift tag */
+/* ---------- whole-site tone (every page that loads season.css; words untouched) ---------- */
+/* page tokens: the v2 set (home, shelf, book pages, most records) and the older record set */
+html.xmas{--bg:#FAF6EC;--surface:#F1EADA;--ink:#1E2620;--muted:#55574A;--accent:#A3302A;--line:#E3D5B6;
+  --paper:#FAF6EC;--card:#FFFDF7;--sub:#55574A;--gold:#866414;--gold-soft:#F4E9CF;--brown:#1B4434;--teal:#24563F;--teal-bg:#E6EFE7;--dia:#866414;--dia-bg:#F4E9CF}
+html.xmas body{background:#FAF6EC}
+
+/* header bar (one-page app) and phone tab bar */
+.xmas header.top{background:rgba(27,68,52,.97);border-bottom:2px solid var(--xm-gold)}
+.xmas header.top .brand{color:var(--xm-cream)}
+.xmas header.top .menu a{color:#E6DCC4}
+.xmas header.top .menu a.on{background:var(--xm-cream);color:var(--xm-pine)}
+.xmas header.top button,.xmas header.top .fsz button{background:rgba(255,248,234,.12);color:var(--xm-cream);border-color:rgba(255,248,234,.35)}
+.xmas .tabbar{background:#FFFDF7;border-top:2px solid var(--xm-gold)}
+.xmas .tabbar a{color:#55574A}
+.xmas .tabbar a.on{color:var(--xm-pine)}
+.xmas .tabbar a.on .ic{position:relative}
+.xmas .tabbar a.on .ic::after{content:"";position:absolute;left:50%;top:-9px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--xm-red)}
+
+/* buttons, chips, links, headings, cards */
+.xmas .btn{background:var(--xm-red)}
+.xmas .btn.ghost{background:#FFFDF7;color:var(--xm-red);border-color:var(--xm-red)}
+.xmas .chip{background:#FFFDF7;border-color:var(--line);color:#3E4438}
+.xmas .chip.on{background:var(--xm-pine);border-color:var(--xm-pine);color:var(--xm-cream)}
+.xmas h2.sec,.xmas h1.pg{color:var(--xm-pine)}
+.xmas h2.sec::before{content:"✦ ";color:var(--xm-gold)}
+.xmas .yr{color:var(--xm-red)}
+.xmas .search{background:#FFFDF7;border-color:var(--line)}
+.xmas .grp,.xmas .rv,.xmas .bk-card .cv,.xmas .recent,.xmas .who{border-color:var(--line)}
+.xmas .grp{background:#FFFDF7}
+.xmas .cv.dz{box-shadow:inset 0 -4px 0 var(--xm-gold)}
+.xmas .lhero::after{background:linear-gradient(180deg,rgba(40,18,8,.10) 0%,rgba(60,24,10,.24) 38%,rgba(27,40,30,.76) 68%,rgba(18,32,24,.93) 100%)}
+
+/* home 「이번 주 모임」: one accent per card (club trim on top); a small bow by 「다음 모임」 */
 .xmas .lhero+.xm-hero{margin-top:18px}
-.xmas .nowc{box-shadow:inset 0 3px 0 var(--xm-gold)}
+.xmas .nowc{background:#FFFDF7;box-shadow:inset 0 3px 0 var(--xm-gold)}
 .xmas .nowc:has(.g.t){box-shadow:inset 0 3px 0 #C9574C}
 .xmas .nowc:has(.g.w){box-shadow:inset 0 3px 0 #3F8A63}
-.xmas .nowc .nx{position:relative;background:#FFFBF2;border:1px solid #E7CF96;border-left:4px solid var(--xm-red);padding-right:36px;
-  background-image:linear-gradient(90deg,transparent calc(100% - 26px),#C2453A calc(100% - 26px),#C2453A calc(100% - 17px),transparent calc(100% - 17px))}
-.xmas .nowc .nx::after{content:"";position:absolute;top:-9px;right:2px;width:34px;height:22px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 24'%3E%3Cpath d='M19 12 C12 2 3 3 4 9 C5 15 13 14 19 12Z M19 12 C26 2 35 3 34 9 C33 15 25 14 19 12Z' fill='%23C2453A'/%3E%3Cpath d='M19 12 L13 23 M19 12 L25 23' stroke='%23C2453A' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='19' cy='12' r='3.2' fill='%23A8322A'/%3E%3C/svg%3E") no-repeat center/contain}
-.xmas h2.sec.first::before{content:"✦ ";color:var(--xm-gold)}
+.xmas .week .nx{background:#FBF3E2}
+.xmas .week .nl{display:flex;align-items:center;gap:6px;color:var(--xm-red)}
+.xmas .week .nl::before{content:"";width:22px;height:14px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 24'%3E%3Cpath d='M19 12 C12 2 3 3 4 9 C5 15 13 14 19 12Z M19 12 C26 2 35 3 34 9 C33 15 25 14 19 12Z' fill='%23A8322A'/%3E%3Cpath d='M19 12 L13 23 M19 12 L25 23' stroke='%23A8322A' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='19' cy='12' r='3.2' fill='%237E211B'/%3E%3C/svg%3E") no-repeat center/contain}
 
-/* record pages: light accents only (words untouched) */
-.xmas .hero .eyebrow{color:var(--xm-red)}
-.xmas .lead{background:var(--xm-pine)}
+/* book pages (one-page summaries) */
+.xmas .hero:not(.photo) .eyebrow{color:var(--xm-red)}
+.xmas .hero:not(.photo) h1{color:var(--xm-pine)}
+.xmas blockquote.q{border-left-color:var(--xm-pine);background:#F1EADA;padding-top:14px;padding-bottom:14px;padding-right:16px;border-radius:0 12px 12px 0}
+.xmas article h2{color:var(--xm-pine)}
+.xmas .chips a.sc::after{color:var(--xm-red)}
+.xmas .chips a.sc,.xmas .chips.grouped .cgl>*{background:#FFFDF7}
+.xmas .sess.has:hover{border-color:var(--xm-gold)}
+.xmas .slink,.xmas a.rvl{color:var(--xm-red)}
+.xmas a.rvl{border-color:var(--xm-red)!important}
+
+/* record pages */
+.xmas .lead{background:var(--xm-pine);color:var(--xm-cream)}
 .xmas .lead .qm{color:var(--xm-gold-l)}
+.xmas .hero.photo .eyebrow{color:#F8DC85}
 .xmas .story>.slabel h2::before{content:"✦ ";color:var(--xm-gold)}
+.xmas .v2toc{background:#FFFDF7!important;border-color:var(--line)!important}
+.xmas .v2toc summary{color:var(--xm-red)!important}
+.xmas .hl,.xmas .card,.xmas .hcard{border-color:var(--line)}
+.xmas nav.sn a{border-color:var(--line)}

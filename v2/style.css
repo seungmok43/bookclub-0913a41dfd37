@@ -57,7 +57,10 @@ h2.sec{font-family:var(--serif);font-size:1.3125rem;margin:38px 0 4px}
 .nowc{display:grid;grid-template-columns:64px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none}
 .nowc .g{font-size:0.8125rem;font-weight:700;border-radius:10px;padding:1px 8px;display:inline-block}
 .nowc .g.w{background:var(--wed-soft);color:var(--wed)}.nowc .g.f{background:var(--fri-soft);color:var(--fri)}.nowc .g.t{background:var(--tue-soft);color:var(--tue)}
-.week .nx{display:block;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface)}
+.nowc{align-items:start}.nowc .cv{width:64px}
+.week .nxw{grid-column:1/-1;min-width:0}
+.week .nxw>.when{margin-top:0}
+.week .nx{display:block;padding:12px 14px;border-radius:12px;background:var(--surface)}
 .week .nl{display:block;font-size:.75rem;font-weight:800;letter-spacing:.12em;color:var(--accent)}
 .week .nx .when{margin-top:2px}
 .week .rg{display:block;font-size:.875rem;color:var(--muted);margin-top:2px;line-height:1.6}

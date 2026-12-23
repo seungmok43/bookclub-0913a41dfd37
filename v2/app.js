@@ -464,9 +464,10 @@
         return h('div', { class: 'nowi' }, h('a', { class: 'nowc', href: '#/book/' + c.slug }, cover(b),
           h('div', null, h('span', { class: 'g ' + gc }, c.group || ''), h('b', null, c.title || b.title),
             h('span', { class: 'm' }, c.author || b.author),
-            c.schedule ? scheduleBox(c) : [
+            c.schedule ? null : [
               nm ? h('span', { class: 'when' }, dot(nm.date) + ' (' + nm.day + ')' + (nm.time ? ' ' + nm.time : '')) : (c.nextMeeting ? h('span', { class: 'when' }, c.nextMeeting) : null),
-              c.place ? h('span', { class: 'pl' }, '장소 · ' + c.place) : null])),
+              c.place ? h('span', { class: 'pl' }, '장소 · ' + c.place) : null]),
+          c.schedule ? h('div', { class: 'nxw' }, scheduleBox(c)) : null),
           last ? attendBar(c.slug, last.date) : null);
       })));
     }
@@ -580,8 +581,19 @@
 
     add(root, h('h2', { class: 'sec' }, '모임 기록'));
     if (!b.sessions.length) add(root, h('p', { class: 'empty' }, '이 책은 회차별 기록 대신 정리 페이지 한 곳에 모여 있습니다.'));
-    else add(root, h('div', { class: 'rows' }, b.sessions.slice().sort(function (x, y) { return x.date < y.date ? 1 : -1; })
-      .map(function (s) { return sessionRow({ b: b, s: s }, false); })));
+    else {
+      // A book read by more than one club: one group per club (the club that started first comes first), newest first inside.
+      var byDay = {}, order = [];
+      b.sessions.slice().sort(function (x, y) { return x.date < y.date ? -1 : 1; }).forEach(function (s) {
+        if (!byDay[s.day]) { byDay[s.day] = []; order.push(s.day); } byDay[s.day].push(s);
+      });
+      var clubs = order.length > 1 && order.every(function (d) { return '화수금'.indexOf(d) >= 0; });
+      if (!clubs) { byDay = { all: b.sessions.slice().sort(function (x, y) { return x.date < y.date ? -1 : 1; }) }; order = ['all']; }
+      order.forEach(function (d) {
+        if (clubs) add(root, h('div', { class: 'yr grp-day ' + dayCls(d) }, d + '요 모임 · ' + byDay[d].length + '회'));
+        add(root, h('div', { class: 'rows' }, byDay[d].slice().reverse().map(function (s) { return sessionRow({ b: b, s: s }, false); })));
+      });
+    }
 
     var head = h('h2', { class: 'sec' }, '서평');
     var sum = h('p', { class: 'secline' });

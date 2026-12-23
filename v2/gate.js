@@ -11,6 +11,19 @@
   function acct() { try { var a = JSON.parse(localStorage.getItem(KEY)); return a && a.t && a.id ? a : null; } catch (e) { return null; } }
   var me = document.currentScript, ROOT = me ? me.src.replace(/v2\/gate\.js(\?.*)?$/, '') : '/';
 
+  /* season:start — Christmas look 2026-12-23 → 2027-01-06 (Korea time; ?today=YYYY-MM-DD to check another day).
+     Sets html.xmas at once (no flash), then loads season.css / season.js from the site root. Remove this block,
+     season.css and season.js to drop it. */
+  (function () {
+    var q = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+    var t = q ? q[1] : new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+    if (!(t >= '2026-12-23' && t <= '2027-01-06') || !document.head) return;
+    document.documentElement.classList.add('xmas');
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = ROOT + 'season.css?v=20261223c'; document.head.appendChild(l);
+    var s = document.createElement('script'); s.src = ROOT + 'season.js?v=20261223c'; document.head.appendChild(s);
+  })();
+  /* season:end */
+
   // Heading font (Nanum Myeongjo, Google Fonts) on every page — many pages name the family but never loaded it.
   (function () {
     var hd = document.head;

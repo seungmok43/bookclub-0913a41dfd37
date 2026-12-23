@@ -1,15 +1,14 @@
 /* Christmas edition, on from 2026-12-23 to 2027-01-06 (Asia/Seoul); test with ?today=YYYY-MM-DD.
    Adds class "xmas" to <html>; puts a festive card on the home screen (after the opening photo, home tab only)
    and a small band on record pages. Every seasonal rule lives in season.css under .xmas.
-   Loaded by index.html (season:start/end lines) and, for record pages, by v2/session.js (season:start/end block).
-   To remove: delete season.js, season.css and those two marked blocks. */
+   Loaded on every page by v2/gate.js (its season:start/end block, which also sets the class early to avoid a flash).
+   To remove: delete season.js, season.css and that marked block. */
 (function () {
   var q = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search);
   var t = q ? q[1] : new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
   if (!(t >= '2026-12-23' && t <= '2027-01-06')) return;
-  var R = document.documentElement;
-  if (R.classList.contains('xmas')) return;          // loaded once
-  R.classList.add('xmas');
+  if (window.__blkSeason) return; window.__blkSeason = 1;  // loaded once
+  document.documentElement.classList.add('xmas');
 
   var VERSE = '지극히 높은 곳에서는 하나님께 영광이요 땅에서는 하나님이 기뻐하신 사람들 중에 평화로다 하니라';
   var CITE = '누가복음 2:14';
