@@ -426,6 +426,10 @@
     // Christmas season (html.xmas, set by v2/gate.js by date): the owner's own Christmas photo, no credit line; the library photo returns after 2027-01-06.
     var XM = document.documentElement.classList.contains('xmas');
     var IMG = BASE + (XM ? 'assets/img/hero-xmas-' : 'assets/img/hero-library-');
+    if (ACC && window.BLK_PRIVATE) {   // members-only records this member may read (v2/private.js, migrate_09): a feature card at the very top; stays hidden (no space) for everyone else
+      var pl = h('div', { class: 'pr-list home', 'data-private-list': '', hidden: true });
+      add(root, pl); window.BLK_PRIVATE.list(pl);
+    }
     add(root, h('section', { class: 'lhero' },
       h('picture', null, h('source', { media: '(min-width: 700px)', srcset: IMG + '1600.jpg' }),
         h('img', { src: IMG + '900.jpg', alt: '', width: '900', height: XM ? '1200' : '1260', decoding: 'async', fetchpriority: 'high' })),
@@ -447,10 +451,6 @@
             h('span', { class: 'm' }, c.author || b.author))),
           last ? attendBar(c.slug, last.date) : null);
       })));
-    }
-    if (ACC && window.BLK_PRIVATE) {   // members-only records this member may read (v2/private.js, migrate_09); nothing for others
-      var pl = h('div', { class: 'pr-list home', 'data-private-list': '', hidden: true });
-      add(root, pl); window.BLK_PRIVATE.list(pl);
     }
     if (ACC) add(root, installHint());
 

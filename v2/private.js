@@ -11,7 +11,9 @@
   'use strict';
   var CFG = window.BOOKLOVE_CONFIG || {};
   var me = document.currentScript, ROOT = me ? me.src.replace(/v2\/private\.js(\?.*)?$/, '') : '/';
-  var MSG = '수요 멤버만 볼 수 있는 기록입니다.';
+  var MSG = '수요멤버만 보는 기록입니다.';
+  var TAG = '수요멤버만 보는 기록입니다';
+  var SHORT = { 'wed-yearend-2026': '수요북클럽 송년회' };   // display name on the home feature card
   function acct() { try { var a = JSON.parse(localStorage.getItem('blk_acct')); return a && a.t && a.id ? a : null; } catch (e) { return null; } }
   function rpc(name, body) {
     if (!CFG.supabaseUrl || !CFG.supabaseAnonKey) return Promise.resolve({ ok: false, error: 'network' });
@@ -130,16 +132,26 @@
 
   // ---------- link cards (book page, home) ----------
   function list(box) {
-    var a = acct(), book = box.getAttribute('data-private-list') || '';
-    if (!a) return;
+    var a = acct(), book = box.getAttribute('data-private-list') || '', feature = box.classList.contains('home');
+    if (!a || box.getAttribute('data-pr-done')) return;   // the page start and the app may both ask for the same box
+    box.setAttribute('data-pr-done', '1');
     rpc('m_private_records', { p_token: a.t }).then(function (r) {
       if (!r || !r.ok) return;
       (r.rows || []).filter(function (x) { return !book || x.book_slug === book; }).forEach(function (x) {
         if (!x.path) return;
         var c = el('a', 'pr-card'); c.href = ROOT + x.path;
-        c.appendChild(el('span', 'pr-tag', '멤버 전용'));
-        c.appendChild(el('b', null, x.title));
-        if (x.date) c.appendChild(el('span', 'pr-d', String(x.date).slice(0, 10).replace(/-/g, '.')));
+        var d = x.date ? String(x.date).slice(0, 10).replace(/-/g, '.') : '';
+        if (feature) {   // home: one prominent card at the very top
+          c.className = 'pr-card pr-feat';
+          c.appendChild(el('span', 'pr-tag', TAG));
+          c.appendChild(el('b', null, SHORT[x.slug] || x.title));
+          var f = el('span', 'pr-foot'); if (d) f.appendChild(el('span', 'pr-d', d)); f.appendChild(el('span', 'pr-go', '기록 보기 →'));
+          c.appendChild(f);
+        } else {
+          c.appendChild(el('span', 'pr-tag', TAG));
+          c.appendChild(el('b', null, x.title));
+          if (d) c.appendChild(el('span', 'pr-d', d));
+        }
         box.appendChild(c);
       });
       box.hidden = !box.firstChild;
