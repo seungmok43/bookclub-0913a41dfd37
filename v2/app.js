@@ -409,11 +409,31 @@
   // Next meeting date for a 'currentBooks' entry: the coming 수/금 (today counts), Korea time.
   var DOW = { '일': 0, '월': 1, '화': 2, '수': 3, '목': 4, '금': 5, '토': 6 };
   function nextMeet(c) {
-    var m = /([일월화수목금토])요일\s*(.*)$/.exec(c.nextMeeting || '') || /([수금])/.exec(c.group || '');
+    var m = /([일월화수목금토])요일\s*(.*)$/.exec(c.nextMeeting || '') || /([화수금])/.exec(c.group || '');
     if (!m) return null;
     var today = new Date(kstToday() + 'T00:00:00Z'), add = (DOW[m[1]] - today.getUTCDay() + 7) % 7;
     var d = new Date(today.getTime() + add * 864e5).toISOString().slice(0, 10);
     return { date: d, day: m[1], time: (m[2] || '').trim() };
+  }
+  // Home cards with a dated schedule (config currentBooks[].schedule): the first meeting dated today or later is
+  // 「다음 모임」; rest weeks from today on are listed as 「…은 쉽니다」; nothing left → the entry's pending text.
+  // ?today=YYYY-MM-DD only changes this display (for checking a day ahead); attendance always uses the real date.
+  function homeToday() { var q = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search); return q ? q[1] : kstToday(); }
+  var WD = '일월화수목금토';
+  function md(d) { var p = d.split('-'); return +p[1] + '/' + +p[2] + ' (' + WD[new Date(d + 'T00:00:00Z').getUTCDay()] + ')'; }
+  function scheduleBox(c) {
+    var t = homeToday(), up = c.schedule.filter(function (x) { return x.date >= t; });
+    var next = up.filter(function (x) { return !x.rest; })[0];
+    var rests = up.filter(function (x) { return x.rest; }).map(function (x) { return h('span', { class: 'rest' }, md(x.date) + '은 쉽니다'); });
+    if (!next) return [h('span', { class: 'when' }, c.pending || '다음 모임은 곧 안내합니다'), rests];
+    return h('span', { class: 'nx' },
+      h('span', { class: 'nl' }, '다음 모임'),
+      h('span', { class: 'when' }, md(next.date) + (next.day ? ' ' + next.day : '') + (next.time ? ' ' + next.time : '')),
+      c.place ? h('span', { class: 'pl' }, '장소 · ' + c.place) : null,
+      next.range ? h('span', { class: 'rg' }, next.range) : null,
+      next.questions && next.questions.length ? h('ol', { class: 'qs' }, next.questions.map(function (x) { return h('li', null, x); }))
+        : h('span', { class: 'rg' }, '질문은 모임 전 주에 올라옵니다'),
+      rests);
   }
   function viewHome(root) {
     var cbs = CFG.currentBooks || (CFG.currentBook ? [CFG.currentBook] : []);
@@ -438,14 +458,15 @@
       add(root, h('h2', { class: 'sec first' }, '이번 주 모임'));
       add(root, h('div', { class: 'week' }, cbs.map(function (c) {
         var b = BY[c.slug] || { slug: c.slug, title: c.title, author: c.author, cover: (c.cover || ''), tone: '' };
-        var fri = /금/.test(c.group || '');
+        var gc = /금/.test(c.group || '') ? 'f' : /화/.test(c.group || '') ? 't' : 'w';
         var nm = nextMeet(c);
         var last = latestOpen(BY[c.slug]);
         return h('div', { class: 'nowi' }, h('a', { class: 'nowc', href: '#/book/' + c.slug }, cover(b),
-          h('div', null, h('span', { class: 'g ' + (fri ? 'f' : 'w') }, c.group || ''), h('b', null, c.title || b.title),
+          h('div', null, h('span', { class: 'g ' + gc }, c.group || ''), h('b', null, c.title || b.title),
             h('span', { class: 'm' }, c.author || b.author),
-            nm ? h('span', { class: 'when' }, dot(nm.date) + ' (' + nm.day + ')' + (nm.time ? ' ' + nm.time : '')) : (c.nextMeeting ? h('span', { class: 'when' }, c.nextMeeting) : null),
-            c.place ? h('span', { class: 'pl' }, '장소 · ' + c.place) : null)),
+            c.schedule ? scheduleBox(c) : [
+              nm ? h('span', { class: 'when' }, dot(nm.date) + ' (' + nm.day + ')' + (nm.time ? ' ' + nm.time : '')) : (c.nextMeeting ? h('span', { class: 'when' }, c.nextMeeting) : null),
+              c.place ? h('span', { class: 'pl' }, '장소 · ' + c.place) : null])),
           last ? attendBar(c.slug, last.date) : null);
       })));
     }
@@ -497,7 +518,7 @@
     add(root, h('h1', { class: 'pg' }, '함께 읽은 책'));
     add(root, h('p', { class: 'sub' }, BOOKS.length + '권 · 모임 기록 ' + allSessions().length + '회'));
     var ys = {}; BOOKS.forEach(function (b) { years(b).forEach(function (y) { ys[y] = 1; }); });
-    var filters = [['', '전체'], ['수', '수요'], ['금', '금요']].concat(Object.keys(ys).sort().reverse().map(function (y) { return [y, y + '년']; }));
+    var filters = [['', '전체'], ['화', '화요'], ['수', '수요'], ['금', '금요']].concat(Object.keys(ys).sort().reverse().map(function (y) { return [y, y + '년']; }));
     var chips = h('div', { class: 'tools' });
     var q = h('input', { class: 'search', type: 'search', placeholder: '책 제목·저자·한 줄로 찾기', value: LIB.q, 'aria-label': '찾기' });
     var view = h('div', { class: 'view' },
@@ -507,7 +528,7 @@
     add(root, [q, chips, view, out]);
     function okBook(b) {
       var f = LIB.f;
-      if (f === '수' || f === '금') { if (b.days.indexOf(f) < 0) return false; }
+      if (f === '화' || f === '수' || f === '금') { if (b.days.indexOf(f) < 0) return false; }
       else if (f && years(b).indexOf(f) < 0) return false;
       var t = LIB.q.trim().toLowerCase();
       return !t || (b.title + ' ' + b.author + ' ' + b.hook).toLowerCase().indexOf(t) >= 0;
@@ -529,8 +550,8 @@
         var t = LIB.q.trim().toLowerCase(), yr = '';
         var rows = allSessions().filter(function (x) {
           var f = LIB.f;
-          if ((f === '수' || f === '금') && x.s.day !== f) return false;
-          if (f && f !== '수' && f !== '금' && x.s.date.slice(0, 4) !== f) return false;
+          if ((f === '화' || f === '수' || f === '금') && x.s.day !== f) return false;
+          if (f && f !== '화' && f !== '수' && f !== '금' && x.s.date.slice(0, 4) !== f) return false;
           return !t || (x.b.title + ' ' + x.b.author + ' ' + x.s.hook).toLowerCase().indexOf(t) >= 0;
         });
         if (!rows.length) { add(out, h('p', { class: 'empty' }, '맞는 기록이 없습니다.')); return; }

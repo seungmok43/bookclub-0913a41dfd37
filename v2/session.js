@@ -41,3 +41,13 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
+
+/* season:start — seasonal look for record pages (season.css / season.js at the site root decide by date).
+   Remove this block together with season.css and season.js. */
+(function () {
+  var me = document.querySelector('script[src*="v2/session.js"]'); if (!me) return;
+  var root = me.getAttribute('src').replace(/v2\/session\.js.*$/, '');
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = root + 'season.css?v=20261223'; document.head.appendChild(l);
+  var s = document.createElement('script'); s.src = root + 'season.js?v=20261223'; document.head.appendChild(s);
+})();
+/* season:end */

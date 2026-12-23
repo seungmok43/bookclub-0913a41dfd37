@@ -56,7 +56,13 @@ h2.sec{font-family:var(--serif);font-size:1.3125rem;margin:38px 0 4px}
 .now{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .nowc{display:grid;grid-template-columns:64px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none}
 .nowc .g{font-size:0.8125rem;font-weight:700;border-radius:10px;padding:1px 8px;display:inline-block}
-.nowc .g.w{background:var(--wed-soft);color:var(--wed)}.nowc .g.f{background:var(--fri-soft);color:var(--fri)}
+.nowc .g.w{background:var(--wed-soft);color:var(--wed)}.nowc .g.f{background:var(--fri-soft);color:var(--fri)}.nowc .g.t{background:var(--tue-soft);color:var(--tue)}
+.week .nx{display:block;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface)}
+.week .nl{display:block;font-size:.75rem;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+.week .nx .when{margin-top:2px}
+.week .rg{display:block;font-size:.875rem;color:var(--muted);margin-top:2px;line-height:1.6}
+.week .qs{margin:8px 0 0 1.15em;display:grid;gap:6px;font-size:.875rem;line-height:1.65;color:var(--ink)}
+.week .rest{display:block;font-size:.875rem;color:var(--muted);margin-top:6px}
 .nowc b{display:block;font-family:var(--serif);font-size:1rem;line-height:1.35;margin:4px 0 2px}
 .nowc span.m{font-size:0.8125rem;color:var(--muted);display:block}
 /* rows */
