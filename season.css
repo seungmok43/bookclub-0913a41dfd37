@@ -1,86 +1,101 @@
-/* Christmas edition — only under html.xmas (set by season.js by date). Pine green, warm red, gold, cream. */
-.xmas{--xm-pine:#1B4434;--xm-pine2:#24563F;--xm-red:#A8322A;--xm-gold:#C9A227;--xm-gold-l:#F2C94C;--xm-cream:#FFF8EA}
+/* Christmas season — every rule here sits under html.xmas, which v2/gate.js sets only from 2026-12-23 to 2027-01-06
+   (Korea time; ?today=YYYY-MM-DD to check another day). After that the normal look returns by itself.
+   Palette: cream #FBF4E6 · deep pine #0F3B2E (bands, cream text) · burgundy #8A1C2B (text on cream)
+   · brass #B8893A (rules only, never text on cream) · #E3C078 (text on pine) · ink #2A1F1A · cards #FFFFFF. */
+html.xmas{--xm-pine:#0F3B2E;--xm-pine2:#164a3a;--xm-bur:#8A1C2B;--xm-brass:#B8893A;--xm-gold-t:#E3C078;--xm-cream:#FBF4E6;--xm-ink:#2A1F1A;
+  --bg:#FBF4E6;--surface:#F4EAD6;--ink:#2A1F1A;--muted:#5A4E44;--accent:#8A1C2B;--line:#E6D6B8;
+  --paper:#FBF4E6;--card:#FFFFFF;--sub:#5A4E44;--gold:#8A1C2B;--gold-soft:#F6EBD5;--brown:#0F3B2E;--teal:#0F3B2E;--teal-bg:#E7EEE9;--dia:#8A1C2B;--dia-bg:#F6EBD5}
+html.xmas body{background:#FBF4E6}
 
-/* festive hero (landing) and band (record pages) */
-.xmas .xm-hero,.xmas .xm-band{position:relative;overflow:hidden;text-align:center;color:var(--xm-cream);
-  background:radial-gradient(120% 90% at 50% 0%,#2E6A4E 0%,var(--xm-pine2) 38%,var(--xm-pine) 100%);
-  box-shadow:inset 0 -3px 0 var(--xm-gold)}
-.xmas .xm-hero{margin:18px 0 6px;border-radius:22px;padding:10px 22px 30px}
-.xmas .xm-band{margin:14px 0 0;border-radius:16px;padding:6px 16px 14px}
-.xmas .xm-garland{display:block;width:100%;height:58px;margin:0 auto}
-.xmas .xm-band .xm-garland{height:40px}
-.xmas .xm-star{display:block;width:40px;height:40px;margin:-6px auto 4px}
-.xmas .xm-title{position:relative;font-family:'Nanum Myeongjo',Georgia,'Apple SD Gothic Neo',serif;font-weight:800;letter-spacing:.02em;color:var(--xm-cream)}
-.xmas .xm-hero .xm-title{font-size:clamp(1.75rem, 1.3rem + 2vw, 2.3rem);line-height:1.3}
-.xmas .xm-band .xm-title{display:flex;align-items:center;justify-content:center;gap:8px;font-size:1.15rem;margin-top:-2px}
-.xmas .xm-band .xm-star{width:24px;height:24px;margin:0}
-.xmas .xm-verse{position:relative;max-width:30em;margin:14px auto 0;font-family:'Nanum Myeongjo',Georgia,serif;font-size:1.0625rem;line-height:1.85;color:#F4EAD2;word-break:keep-all;text-wrap:balance}
-.xmas .xm-cite{position:relative;margin-top:8px;font-size:.8125rem;font-weight:700;letter-spacing:.12em;color:#F8DC85}
+/* full-bleed helper: the band reaches both screen edges, its content stays in the page column */
+.xmas header.top,.xmas h2.sec.first,.xmas .week{--fb:calc(50vw - 50%)}
 
-/* gentle snow (still when the reader prefers less motion) */
-.xmas .xm-snow{position:absolute;inset:0;pointer-events:none}
-.xmas .xm-snow i{position:absolute;border-radius:50%;background:#fff;opacity:.55;animation:xm-fall linear infinite}
-@keyframes xm-fall{from{transform:translateY(-40px)}to{transform:translateY(340px)}}
-@media (prefers-reduced-motion:reduce){.xmas .xm-snow i{animation:none;opacity:.35}}
-
-/* ---------- whole-site tone (every page that loads season.css; words untouched) ---------- */
-/* page tokens: the v2 set (home, shelf, book pages, most records) and the older record set */
-html.xmas{--bg:#FAF6EC;--surface:#F1EADA;--ink:#1E2620;--muted:#55574A;--accent:#A3302A;--line:#E3D5B6;
-  --paper:#FAF6EC;--card:#FFFDF7;--sub:#55574A;--gold:#866414;--gold-soft:#F4E9CF;--brown:#1B4434;--teal:#24563F;--teal-bg:#E6EFE7;--dia:#866414;--dia-bg:#F4E9CF}
-html.xmas body{background:#FAF6EC}
-
-/* header bar (one-page app) and phone tab bar */
-.xmas header.top{background:rgba(27,68,52,.97);border-bottom:2px solid var(--xm-gold)}
-.xmas header.top .brand{color:var(--xm-cream)}
-.xmas header.top .menu a{color:#E6DCC4}
+/* header bar (one-page app): deep pine, brass hairline */
+.xmas header.top{background:var(--xm-pine);border-bottom:1px solid var(--xm-brass);box-shadow:0 3px 0 -2px rgba(184,137,58,.45)}
+.xmas header.top .brand{color:var(--xm-cream);font-family:'Noto Serif KR','Nanum Myeongjo',Georgia,serif}
+.xmas header.top .menu a{color:#E9DFC8}
 .xmas header.top .menu a.on{background:var(--xm-cream);color:var(--xm-pine)}
-.xmas header.top button,.xmas header.top .fsz button{background:rgba(255,248,234,.12);color:var(--xm-cream);border-color:rgba(255,248,234,.35)}
-.xmas .tabbar{background:#FFFDF7;border-top:2px solid var(--xm-gold)}
-.xmas .tabbar a{color:#55574A}
-.xmas .tabbar a.on{color:var(--xm-pine)}
-.xmas .tabbar a.on .ic{position:relative}
-.xmas .tabbar a.on .ic::after{content:"";position:absolute;left:50%;top:-9px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--xm-red)}
+.xmas header.top button,.xmas header.top .fsz button{background:transparent;color:var(--xm-cream);border-color:rgba(227,192,120,.55)}
 
-/* buttons, chips, links, headings, cards */
-.xmas .btn{background:var(--xm-red)}
-.xmas .btn.ghost{background:#FFFDF7;color:var(--xm-red);border-color:var(--xm-red)}
-.xmas .chip{background:#FFFDF7;border-color:var(--line);color:#3E4438}
+/* phone tab bar: cream, brass hairline, active tab burgundy */
+.xmas .tabbar{background:#FFFDF8;border-top:1px solid var(--xm-brass)}
+.xmas .tabbar a{color:#5A4E44}
+.xmas .tabbar a.on{color:var(--xm-bur)}
+
+/* home opening photo: Christmas photo (v2/app.js), pine-tinted scrim for the title, a thin double frame, slow snow */
+.xmas .lhero{background:#0d1f18}
+.xmas .lhero img{object-position:70% 75%}
+@media(min-width:700px){.xmas .lhero img{object-position:50% 60%}}
+/* the title sits on the upper bokeh under a soft top scrim; the Bible and glasses stay clear below */
+.xmas .lhero::after{background:linear-gradient(180deg,rgba(6,18,13,.86) 0%,rgba(6,18,13,.62) 30%,rgba(6,18,13,.10) 52%,rgba(6,18,13,0) 72%,rgba(6,18,13,.55) 100%)}
+.xmas .lh-in{top:34px;bottom:auto}
+.xmas .lhero::before{content:"";position:absolute;inset:10px;z-index:1;pointer-events:none;border:3px double rgba(227,192,120,.70);border-radius:3px}
+.xmas .lh-brand{font-family:'Noto Serif KR','Nanum Myeongjo',Georgia,serif;color:var(--xm-cream)}
+.xmas .lh-tag{color:var(--xm-gold-t)}
+.xmas .lhero .lh-ft{padding-left:24px;padding-right:16px}
+.xmas .lh-in{padding-left:24px;padding-right:24px}
+.xmas .xm-snow{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.xmas .xm-snow i{position:absolute;top:-10px;border-radius:50%;background:#FFF8EA;opacity:.6;animation:xm-fall linear infinite}
+@keyframes xm-fall{from{transform:translateY(-20px)}to{transform:translateY(600px)}}
+@media (prefers-reduced-motion:reduce){.xmas .xm-snow{display:none}}
+
+/* 「이번 주 모임」: one full-bleed pine band with brass hairlines; cards are white gift tags */
+.xmas h2.sec.first{margin:0 calc(-1 * var(--fb));padding:30px var(--fb) 4px;background:var(--xm-pine);color:var(--xm-cream);border-top:1px solid var(--xm-brass)}
+.xmas .week{margin:0 calc(-1 * var(--fb)) 8px;padding:12px var(--fb) 30px;background:var(--xm-pine);border-bottom:1px solid var(--xm-brass)}
+.xmas .lhero+h2.sec.first{margin-top:0}
+.xmas .week .nowc{position:relative;background:#FFFFFF;border:0;border-radius:10px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.xmas .week .nowc::before{content:"";position:absolute;top:12px;right:12px;width:10px;height:10px;border-radius:50%;
+  background:var(--xm-pine);box-shadow:0 0 0 2px var(--xm-brass)}
+.xmas .week .nowc b{color:var(--xm-bur)}
+.xmas .week .nowi .att,.xmas .week .nowi>div:not(.nowc){color:var(--xm-cream)}
+
+/* section headings (serif, burgundy) with a short brass rule; buttons, chips, links */
+.xmas h2.sec{color:var(--xm-bur);font-family:'Noto Serif KR','Nanum Myeongjo',Georgia,serif}
+.xmas h2.sec:not(.first)::after{content:"";display:block;width:44px;height:0;margin-top:8px;border-top:3px double var(--xm-brass)}
+.xmas h1.pg{color:var(--xm-pine)}
+.xmas .yr{color:var(--xm-bur)}
+.xmas .btn{background:var(--xm-bur);color:#FFFFFF}
+.xmas .btn.ghost{background:#FFFFFF;color:var(--xm-bur);border-color:var(--xm-bur)}
+.xmas .chip{background:#FFFFFF;border-color:var(--line);color:#3A2F28}
 .xmas .chip.on{background:var(--xm-pine);border-color:var(--xm-pine);color:var(--xm-cream)}
-.xmas h2.sec,.xmas h1.pg{color:var(--xm-pine)}
-.xmas h2.sec::before{content:"✦ ";color:var(--xm-gold)}
-.xmas .yr{color:var(--xm-red)}
-.xmas .search{background:#FFFDF7;border-color:var(--line)}
-.xmas .grp,.xmas .rv,.xmas .bk-card .cv,.xmas .recent,.xmas .who{border-color:var(--line)}
-.xmas .grp{background:#FFFDF7}
-.xmas .cv.dz{box-shadow:inset 0 -4px 0 var(--xm-gold)}
-.xmas .lhero::after{background:linear-gradient(180deg,rgba(40,18,8,.10) 0%,rgba(60,24,10,.24) 38%,rgba(27,40,30,.76) 68%,rgba(18,32,24,.93) 100%)}
+.xmas .search{background:#FFFFFF;border-color:var(--line)}
+.xmas .grp,.xmas .recent{background:#FFFFFF;border-color:var(--line)}
 
-/* home 「이번 주 모임」: one accent per card (club trim on top); a small bow by 「다음 모임」 */
-.xmas .lhero+.xm-hero{margin-top:18px}
-.xmas .nowc{background:#FFFDF7;box-shadow:inset 0 3px 0 var(--xm-gold)}
-.xmas .nowc:has(.g.t){box-shadow:inset 0 3px 0 #C9574C}
-.xmas .nowc:has(.g.w){box-shadow:inset 0 3px 0 #3F8A63}
-.xmas .week .nx{background:#FBF3E2}
-.xmas .week .nl{display:flex;align-items:center;gap:6px;color:var(--xm-red)}
-.xmas .week .nl::before{content:"";width:22px;height:14px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 24'%3E%3Cpath d='M19 12 C12 2 3 3 4 9 C5 15 13 14 19 12Z M19 12 C26 2 35 3 34 9 C33 15 25 14 19 12Z' fill='%23A8322A'/%3E%3Cpath d='M19 12 L13 23 M19 12 L25 23' stroke='%23A8322A' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='19' cy='12' r='3.2' fill='%237E211B'/%3E%3C/svg%3E") no-repeat center/contain}
+/* 함께 읽은 책: covers framed with a brass hairline, titles burgundy */
+.xmas .bk-card .cv{box-shadow:0 0 0 1px rgba(184,137,58,.55),0 6px 14px rgba(60,30,10,.10)}
+.xmas .bk-card .t{color:var(--xm-bur)}
+.xmas .cv.dz{box-shadow:inset 0 -4px 0 var(--xm-brass)}
 
 /* book pages (one-page summaries) */
-.xmas .hero:not(.photo) .eyebrow{color:var(--xm-red)}
-.xmas .hero:not(.photo) h1{color:var(--xm-pine)}
-.xmas blockquote.q{border-left-color:var(--xm-pine);background:#F1EADA;padding-top:14px;padding-bottom:14px;padding-right:16px;border-radius:0 12px 12px 0}
-.xmas article h2{color:var(--xm-pine)}
-.xmas .chips a.sc::after{color:var(--xm-red)}
-.xmas .chips a.sc,.xmas .chips.grouped .cgl>*{background:#FFFDF7}
-.xmas .sess.has:hover{border-color:var(--xm-gold)}
-.xmas .slink,.xmas a.rvl{color:var(--xm-red)}
-.xmas a.rvl{border-color:var(--xm-red)!important}
+.xmas .hero .hcover img{box-shadow:0 0 0 1px rgba(184,137,58,.6),0 10px 24px rgba(60,30,10,.16)}
+.xmas blockquote.q{border-left-color:var(--xm-pine);background:#FFFFFF;padding-top:14px;padding-bottom:14px;padding-right:16px;border-radius:0 10px 10px 0}
+.xmas article h2{color:var(--xm-bur)}
+.xmas .chips a.sc,.xmas .chips.grouped .cgl>*{background:#FFFFFF}
+.xmas .chips a.sc::after{color:var(--xm-bur)}
+.xmas .sess{background:#FFFFFF}
+.xmas .sess.has:hover{border-color:var(--xm-brass)}
+.xmas .slink,.xmas a.rvl{color:var(--xm-bur)}
+.xmas a.rvl{border-color:var(--xm-bur)!important}
 
 /* record pages */
+.xmas .hero.photo .eyebrow{color:var(--xm-gold-t)}
 .xmas .lead{background:var(--xm-pine);color:var(--xm-cream)}
-.xmas .lead .qm{color:var(--xm-gold-l)}
-.xmas .hero.photo .eyebrow{color:#F8DC85}
-.xmas .story>.slabel h2::before{content:"✦ ";color:var(--xm-gold)}
-.xmas .v2toc{background:#FFFDF7!important;border-color:var(--line)!important}
-.xmas .v2toc summary{color:var(--xm-red)!important}
-.xmas .hl,.xmas .card,.xmas .hcard{border-color:var(--line)}
+.xmas .lead .qm{color:var(--xm-gold-t)}
+.xmas .v2toc{background:#FFFFFF!important;border-color:var(--line)!important}
+.xmas .v2toc summary{color:var(--xm-bur)!important}
+.xmas .story{background:#FFFFFF}
 .xmas nav.sn a{border-color:var(--line)}
+
+/* plain top bands of book pages and of the records without their own photo: the owner's candle photo.
+   (Records with a photo of their own — div.hero.photo, figure.hero — keep it; book covers stay as they are.) */
+.xmas div.hero:not(.photo){position:relative;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);
+  padding-left:calc(50vw - 50% + 16px);padding-right:calc(50vw - 50% + 16px);border-bottom:1px solid var(--xm-brass);
+  background:linear-gradient(180deg,rgba(10,16,20,.82) 0%,rgba(10,16,20,.74) 22%,rgba(10,16,20,.64) 45%,rgba(10,16,20,.66) 75%,rgba(10,16,20,.80) 100%),
+    url("assets/img/season-candle-900.jpg") 72% 40%/cover no-repeat #1d2328}
+@media(min-width:700px){.xmas div.hero:not(.photo){background-image:linear-gradient(180deg,rgba(10,16,20,.82) 0%,rgba(10,16,20,.74) 22%,rgba(10,16,20,.64) 45%,rgba(10,16,20,.66) 75%,rgba(10,16,20,.80) 100%),url("assets/img/season-candle-1600.jpg");background-position:center 45%}}
+.xmas div.hero:not(.photo) .eyebrow{color:var(--xm-gold-t)}
+.xmas div.hero:not(.photo) h1{color:var(--xm-cream);font-family:'Noto Serif KR','Nanum Myeongjo',Georgia,serif}
+.xmas div.hero:not(.photo) .author{color:#EDE3D0}
+.xmas div.hero:not(.photo) .chips.grouped .cgn{color:#EDE3D0}
+.xmas div.hero:not(.photo) .chips .sc-none,.xmas div.hero:not(.photo) .chips .sc-next{color:#EDE3D0;border-color:rgba(237,227,208,.55)}
+.xmas div.hero:not(.photo) .chips.grouped .cgl>.sc-next{background:transparent}

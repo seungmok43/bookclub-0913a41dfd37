@@ -415,26 +415,6 @@
     var d = new Date(today.getTime() + add * 864e5).toISOString().slice(0, 10);
     return { date: d, day: m[1], time: (m[2] || '').trim() };
   }
-  // Home cards with a dated schedule (config currentBooks[].schedule): the first meeting dated today or later is
-  // 「다음 모임」; rest weeks from today on are listed as 「…은 쉽니다」; nothing left → the entry's pending text.
-  // ?today=YYYY-MM-DD only changes this display (for checking a day ahead); attendance always uses the real date.
-  function homeToday() { var q = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search); return q ? q[1] : kstToday(); }
-  var WD = '일월화수목금토';
-  function md(d) { var p = d.split('-'); return +p[1] + '/' + +p[2] + ' (' + WD[new Date(d + 'T00:00:00Z').getUTCDay()] + ')'; }
-  function scheduleBox(c) {
-    var t = homeToday(), up = c.schedule.filter(function (x) { return x.date >= t; });
-    var next = up.filter(function (x) { return !x.rest; })[0];
-    var rests = up.filter(function (x) { return x.rest; }).map(function (x) { return h('span', { class: 'rest' }, md(x.date) + '은 쉽니다'); });
-    if (!next) return [h('span', { class: 'when' }, c.pending || '다음 모임은 곧 안내합니다'), rests];
-    return h('span', { class: 'nx' },
-      h('span', { class: 'nl' }, '다음 모임'),
-      h('span', { class: 'when' }, md(next.date) + (next.day ? ' ' + next.day : '') + (next.time ? ' ' + next.time : '')),
-      c.place ? h('span', { class: 'pl' }, '장소 · ' + c.place) : null,
-      next.range ? h('span', { class: 'rg' }, next.range) : null,
-      next.questions && next.questions.length ? h('ol', { class: 'qs' }, next.questions.map(function (x) { return h('li', null, x); }))
-        : h('span', { class: 'rg' }, '질문은 모임 전 주에 올라옵니다'),
-      rests);
-  }
   function viewHome(root) {
     var cbs = CFG.currentBooks || (CFG.currentBook ? [CFG.currentBook] : []);
     // Home sentence — same wording as before, now on the opening photo. Breaks only at meaning units.
@@ -443,31 +423,28 @@
     var all = allSessions();
     var N = all.length, M = BOOKS.filter(function (b) { return b.sessions.length > 0; }).length;
     var first = all.length ? all[all.length - 1].s.date.slice(0, 4) : '';
-    var IMG = BASE + 'assets/img/hero-library-';
+    // Christmas season (html.xmas, set by v2/gate.js by date): the owner's own Christmas photo, no credit line; the library photo returns after 2027-01-06.
+    var XM = document.documentElement.classList.contains('xmas');
+    var IMG = BASE + (XM ? 'assets/img/hero-xmas-' : 'assets/img/hero-library-');
     add(root, h('section', { class: 'lhero' },
       h('picture', null, h('source', { media: '(min-width: 700px)', srcset: IMG + '1600.jpg' }),
-        h('img', { src: IMG + '900.jpg', alt: '', width: '900', height: '1260', decoding: 'async', fetchpriority: 'high' })),
+        h('img', { src: IMG + '900.jpg', alt: '', width: '900', height: XM ? '1200' : '1260', decoding: 'async', fetchpriority: 'high' })),
       h('div', { class: 'lh-in' },
         h('p', { class: 'lh-brand' }, 'BooKLove'),
         h('p', { class: 'lh-tag' }, CFG.tagline || '책으로 삶을 읽다'),
         h('p', { class: 'trust' }, '함께 읽은 모든 책을 기록으로 남기지 못했지만, ', h('br'),
           '이곳에 그 일부의 모임 기록이 담겨져 있습니다.')),
       h('div', { class: 'lh-ft' }, h('span', { class: 'lh-cp' }, '© 2026 BookLover(북클러버)'),
-        h('a', { class: 'lh-cr', href: 'https://unsplash.com/@woltss78', target: '_blank', rel: 'noopener' }, '사진: Nikolai Sidorov / Unsplash'))));
+        XM ? null : h('a', { class: 'lh-cr', href: 'https://unsplash.com/@woltss78', target: '_blank', rel: 'noopener' }, '사진: Nikolai Sidorov / Unsplash'))));
     if (cbs.length) {
       add(root, h('h2', { class: 'sec first' }, '이번 주 모임'));
       add(root, h('div', { class: 'week' }, cbs.map(function (c) {
         var b = BY[c.slug] || { slug: c.slug, title: c.title, author: c.author, cover: (c.cover || ''), tone: '' };
         var gc = /금/.test(c.group || '') ? 'f' : /화/.test(c.group || '') ? 't' : 'w';
-        var nm = nextMeet(c);
         var last = latestOpen(BY[c.slug]);
         return h('div', { class: 'nowi' }, h('a', { class: 'nowc', href: '#/book/' + c.slug }, cover(b),
           h('div', null, h('span', { class: 'g ' + gc }, c.group || ''), h('b', null, c.title || b.title),
-            h('span', { class: 'm' }, c.author || b.author),
-            c.schedule ? null : [
-              nm ? h('span', { class: 'when' }, dot(nm.date) + ' (' + nm.day + ')' + (nm.time ? ' ' + nm.time : '')) : (c.nextMeeting ? h('span', { class: 'when' }, c.nextMeeting) : null),
-              c.place ? h('span', { class: 'pl' }, '장소 · ' + c.place) : null]),
-          c.schedule ? h('div', { class: 'nxw' }, scheduleBox(c)) : null),
+            h('span', { class: 'm' }, c.author || b.author))),
           last ? attendBar(c.slug, last.date) : null);
       })));
     }
