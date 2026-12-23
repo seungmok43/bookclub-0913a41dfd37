@@ -242,3 +242,13 @@ a.rv.pl{display:block;text-decoration:none}a.rv.pl .one{font-weight:700}a.rv.pl 
 .pbtn{display:flex;gap:8px;flex-wrap:wrap}.pbtn [hidden]{display:none}
 @media(max-width:400px){.tabbar a{font-size:12px;letter-spacing:-.05em}}
 .cundo .cundo{margin-top:0}
+/* reactions under a review (이모티콘 다섯 개): 44px taps, count beside each, pressed state in the accent colour */
+.rx{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rxb{display:inline-flex;align-items:center;gap:4px;min-height:44px;min-width:52px;padding:0 12px;border-radius:22px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);font-family:var(--sans);font-size:.9375rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rxb .e{font-size:1.125rem;line-height:1}
+.rxb .n:empty{display:none}
+.rxb[aria-pressed="true"]{background:var(--surface);border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.rxb:active{transform:translateY(1px)}
+.rxb:disabled{cursor:default;opacity:1;background:transparent}
+.rxn{font-size:.875rem;color:var(--muted);margin-top:6px}
