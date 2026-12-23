@@ -448,6 +448,10 @@
           last ? attendBar(c.slug, last.date) : null);
       })));
     }
+    if (ACC && window.BLK_PRIVATE) {   // members-only records this member may read (v2/private.js, migrate_09); nothing for others
+      var pl = h('div', { class: 'pr-list home', 'data-private-list': '', hidden: true });
+      add(root, pl); window.BLK_PRIVATE.list(pl);
+    }
     if (ACC) add(root, installHint());
 
     var open = allSessions().filter(function (x) { return !x.s.locked; });

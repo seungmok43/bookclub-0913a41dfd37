@@ -242,3 +242,8 @@ a.rv.pl{display:block;text-decoration:none}a.rv.pl .one{font-weight:700}a.rv.pl 
 .pbtn{display:flex;gap:8px;flex-wrap:wrap}.pbtn [hidden]{display:none}
 @media(max-width:400px){.tabbar a{font-size:12px;letter-spacing:-.05em}}
 .cundo .cundo{margin-top:0}
+/* members-only record cards on home (v2/private.js) */
+.pr-list.home{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
+.pr-card{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:48px;padding:12px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.pr-card .pr-tag{font-size:.75rem;font-weight:700;color:var(--accent);border:1px solid currentColor;border-radius:10px;padding:0 8px}
+.pr-card b{font-family:var(--serif)}.pr-card .pr-d{font-size:.8125rem;color:var(--muted)}
