@@ -19,8 +19,8 @@
     var t = q ? q[1] : new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
     if (!(t >= '2026-12-23' && t <= '2027-01-06') || !document.head) return;
     document.documentElement.classList.add('xmas');
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = ROOT + 'season.css?v=20261223h'; document.head.appendChild(l);
-    var s = document.createElement('script'); s.src = ROOT + 'season.js?v=20261223h'; document.head.appendChild(s);
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = ROOT + 'season.css?v=20261223i'; document.head.appendChild(l);
+    var s = document.createElement('script'); s.src = ROOT + 'season.js?v=20261223i'; document.head.appendChild(s);
   })();
   /* season:end */
 
@@ -45,6 +45,46 @@
     if ('serviceWorker' in navigator && window.isSecureContext) {
       window.addEventListener('load', function () { navigator.serviceWorker.register(ROOT + 'sw.js', { scope: ROOT }).catch(function () { }); });
     }
+  })();
+
+  // Stale tabs heal themselves. REL is this release's stamp (the same ?v= the home page puts on app.js).
+  // When the tab comes back into view (at most once per 10 minutes), 5 s after load, or when a new service
+  // worker takes over, the live index.html is read past every cache; if its stamp differs, the page reloads
+  // once — unless someone is typing (a field has focus or holds text), then a small line offers the reload.
+  (function () {
+    var REL = '20261223i', last = 0, hadCtl = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+    function typing() {
+      var a = document.activeElement;
+      if (a && a !== document.body && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return true;
+      var f = document.querySelectorAll('textarea,input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),[contenteditable="true"]');
+      for (var i = 0; i < f.length; i++) { var v = f[i].isContentEditable ? f[i].textContent : f[i].value; if (v && String(v).trim()) return true; }
+      return false;
+    }
+    function line() {
+      if (document.getElementById('blk-newver')) return;
+      var b = document.createElement('button'); b.type = 'button'; b.id = 'blk-newver';
+      b.textContent = '새 버전이 있습니다. 새로고침해 주세요.';
+      b.style.cssText = 'position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(84px + env(safe-area-inset-bottom));z-index:2147483000;' +
+        'max-width:calc(100% - 32px);min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#8A1C2B;color:#FBF4E6;' +
+        'font:600 14px/1.4 Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer';
+      b.addEventListener('click', function () { location.reload(); });
+      document.body.appendChild(b);
+    }
+    function check(force) {
+      if (!window.fetch || (!force && Date.now() - last < 6e5)) return;
+      last = Date.now();
+      fetch(ROOT + 'index.html?blk-ver=' + last, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+        var m = /app\.js\?v=([0-9a-z]+)/.exec(t || ''); if (!m || m[1] === REL) return;
+        var k = 'blk-heal-' + m[1], done = false;
+        try { done = sessionStorage.getItem(k) === '1'; } catch (e) { }
+        if (done || typing()) { line(); return; }
+        try { sessionStorage.setItem(k, '1'); } catch (e) { }
+        location.reload();
+      }, function () { });
+    }
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(false); });
+    window.addEventListener('load', function () { setTimeout(function () { check(false); }, 5000); });
+    if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadCtl) check(true); hadCtl = true; });
   })();
 
   // Copyright on every page: pages that already carry the full footer keep it; others get a compact one.
