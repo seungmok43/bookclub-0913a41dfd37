@@ -69,3 +69,9 @@ All photos from Unsplash (https://unsplash.com), used under the Unsplash License
 - `iq1218-2.jpg` - Michał Bożek - https://unsplash.com/photos/RcxR1aLw8X0
 - `iq1218-3.jpg` - Robert Katzki - https://unsplash.com/photos/RRZMl-lOUmU
 
+## faith-again/2026-12-29 (photos already in this folder, used again)
+
+- `wb1120-hero.jpg` - Mohamed Maamoun - https://unsplash.com/photos/26KS9Q9MUAY
+- `wd-3.jpg` - Lisa Baker - https://unsplash.com/photos/iLrMmnIL8x4
+- `fa1201-hero.jpg` - Prasun Mishra - https://unsplash.com/photos/Je33gGuNrPk
+- `zb1211-2.jpg` - Fiona Smallwood - https://unsplash.com/photos/T64_Ysj_EMQ

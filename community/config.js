@@ -31,10 +31,8 @@ window.BOOKLOVE_CONFIG = {
       note: '',
       nextMeeting: '매주 화요일 저녁 7시',
       place: '교육관 201호',
-      schedule: [
-        { date: '2026-12-29', time: '저녁 7시', range: '7–9장 (135–189쪽) · 윤리 · 천국 · 나가며', questions: [] }
-      ],
-      pending: '이 책의 모임을 모두 마쳤습니다',
+      schedule: [],
+      pending: '다음 모임은 곧 안내합니다',
       example: false
     },
     {
