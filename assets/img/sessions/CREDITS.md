@@ -75,3 +75,10 @@ All photos from Unsplash (https://unsplash.com), used under the Unsplash License
 - `wd-3.jpg` - Lisa Baker - https://unsplash.com/photos/iLrMmnIL8x4
 - `fa1201-hero.jpg` - Prasun Mishra - https://unsplash.com/photos/Je33gGuNrPk
 - `zb1211-2.jpg` - Fiona Smallwood - https://unsplash.com/photos/T64_Ysj_EMQ
+
+## into-the-quiet/2026-12-30
+
+- `iq1230-hero.jpg` - Patrick Fore - https://unsplash.com/photos/11tSxJLa5UQ
+- `iq1230-1.jpg` - Jez Timms - https://unsplash.com/photos/8muUTAmcWU4
+- `iq1230-2.jpg` - Neil Thomas - https://unsplash.com/photos/dGyshquBzOc
+- `iq1230-3.jpg` - Jay Lo - https://unsplash.com/photos/uMNO8s_bDVs

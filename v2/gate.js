@@ -19,7 +19,7 @@
     var t = q ? q[1] : new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
     if (!(t >= '2026-12-30' && t <= '2027-01-31') || !document.head) return;
     document.documentElement.classList.add('newyear');
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = ROOT + 'season.css?v=20261230a'; document.head.appendChild(l);
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = ROOT + 'season.css?v=20261230b'; document.head.appendChild(l);
   })();
   /* season:end */
 
@@ -51,7 +51,7 @@
   // worker takes over, the live index.html is read past every cache; if its stamp differs, the page reloads
   // once — unless someone is typing (a field has focus or holds text), then a small line offers the reload.
   (function () {
-    var REL = '20261230a', last = 0, hadCtl = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+    var REL = '20261230b', last = 0, hadCtl = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
     function typing() {
       var a = document.activeElement;
       if (a && a !== document.body && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return true;
