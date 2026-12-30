@@ -479,23 +479,24 @@
     var all = allSessions();
     var N = all.length, M = BOOKS.filter(function (b) { return b.sessions.length > 0; }).length;
     var first = all.length ? all[all.length - 1].s.date.slice(0, 4) : '';
-    // Christmas season (html.xmas, set by v2/gate.js by date): the owner's own Christmas photo, no credit line; the library photo returns after 2027-01-06.
-    var XM = document.documentElement.classList.contains('xmas');
-    var IMG = BASE + (XM ? 'assets/img/hero-xmas-' : 'assets/img/hero-library-');
+    // New Year season (html.newyear, set by v2/gate.js by date): dawn photo by Aaron Burden / Unsplash; the library photo returns after 2027-01-31.
+    var NY = document.documentElement.classList.contains('newyear');
+    var IMG = BASE + (NY ? 'assets/img/hero-newyear-' : 'assets/img/hero-library-');
     if (ACC && window.BLK_PRIVATE) {   // members-only records this member may read (v2/private.js, migrate_09): a feature card at the very top; stays hidden (no space) for everyone else
       var pl = h('div', { class: 'pr-list home', 'data-private-list': '', hidden: true });
       add(root, pl); window.BLK_PRIVATE.list(pl);
     }
     add(root, h('section', { class: 'lhero' },
       h('picture', null, h('source', { media: '(min-width: 700px)', srcset: IMG + '1600.jpg' }),
-        h('img', { src: IMG + '900.jpg', alt: '', width: '900', height: XM ? '1200' : '1260', decoding: 'async', fetchpriority: 'high' })),
+        h('img', { src: IMG + '900.jpg', alt: '', width: '900', height: NY ? '1200' : '1260', decoding: 'async', fetchpriority: 'high' })),
       h('div', { class: 'lh-in' },
         h('p', { class: 'lh-brand' }, 'BooKLove'),
         h('p', { class: 'lh-tag' }, CFG.tagline || '책으로 삶을 읽다'),
         h('p', { class: 'trust' }, '함께 읽은 모든 책을 기록으로 남기지 못했지만, ', h('br'),
           '이곳에 그 일부의 모임 기록이 담겨져 있습니다.')),
       h('div', { class: 'lh-ft' }, h('span', { class: 'lh-cp' }, '© 2026 BookLover(북클러버)'),
-        XM ? null : h('a', { class: 'lh-cr', href: 'https://unsplash.com/@woltss78', target: '_blank', rel: 'noopener' }, '사진: Nikolai Sidorov / Unsplash'))));
+        NY ? h('a', { class: 'lh-cr', href: 'https://unsplash.com/@aaronburden', target: '_blank', rel: 'noopener' }, '사진: Aaron Burden / Unsplash')
+          : h('a', { class: 'lh-cr', href: 'https://unsplash.com/@woltss78', target: '_blank', rel: 'noopener' }, '사진: Nikolai Sidorov / Unsplash'))));
     if (cbs.length) {
       add(root, h('h2', { class: 'sec first' }, '이번 주 모임'));
       add(root, h('div', { class: 'week' }, cbs.map(function (c) {

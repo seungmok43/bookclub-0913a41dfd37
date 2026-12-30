@@ -11,16 +11,15 @@
   function acct() { try { var a = JSON.parse(localStorage.getItem(KEY)); return a && a.t && a.id ? a : null; } catch (e) { return null; } }
   var me = document.currentScript, ROOT = me ? me.src.replace(/v2\/gate\.js(\?.*)?$/, '') : '/';
 
-  /* season:start — Christmas look 2026-12-23 → 2027-01-06 (Korea time; ?today=YYYY-MM-DD to check another day).
-     Sets html.xmas at once (no flash), then loads season.css / season.js from the site root. Remove this block,
-     season.css and season.js to drop it. */
+  /* season:start — New Year look 2026-12-30 → 2027-01-31 (Korea time; ?today=YYYY-MM-DD to check another day).
+     Sets html.newyear at once (no flash), then loads season.css from the site root. (The Christmas look ended 2026-12-29.)
+     Remove this block and season.css to drop it. */
   (function () {
     var q = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search);
     var t = q ? q[1] : new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
-    if (!(t >= '2026-12-23' && t <= '2027-01-06') || !document.head) return;
-    document.documentElement.classList.add('xmas');
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = ROOT + 'season.css?v=20261229b'; document.head.appendChild(l);
-    var s = document.createElement('script'); s.src = ROOT + 'season.js?v=20261229b'; document.head.appendChild(s);
+    if (!(t >= '2026-12-30' && t <= '2027-01-31') || !document.head) return;
+    document.documentElement.classList.add('newyear');
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = ROOT + 'season.css?v=20261230a'; document.head.appendChild(l);
   })();
   /* season:end */
 
@@ -52,7 +51,7 @@
   // worker takes over, the live index.html is read past every cache; if its stamp differs, the page reloads
   // once — unless someone is typing (a field has focus or holds text), then a small line offers the reload.
   (function () {
-    var REL = '20261229b', last = 0, hadCtl = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+    var REL = '20261230a', last = 0, hadCtl = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
     function typing() {
       var a = document.activeElement;
       if (a && a !== document.body && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return true;
