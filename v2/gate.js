@@ -51,7 +51,7 @@
   // worker takes over, the live index.html is read past every cache; if its stamp differs, the page reloads
   // once — unless someone is typing (a field has focus or holds text), then a small line offers the reload.
   (function () {
-    var REL = '20261230b', last = 0, hadCtl = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+    var REL = '20261231a', last = 0, hadCtl = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
     function typing() {
       var a = document.activeElement;
       if (a && a !== document.body && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return true;

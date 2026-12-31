@@ -482,10 +482,6 @@
     // New Year season (html.newyear, set by v2/gate.js by date): dawn photo by Aaron Burden / Unsplash; the library photo returns after 2027-01-31.
     var NY = document.documentElement.classList.contains('newyear');
     var IMG = BASE + (NY ? 'assets/img/hero-newyear-' : 'assets/img/hero-library-');
-    if (ACC && window.BLK_PRIVATE) {   // members-only records this member may read (v2/private.js, migrate_09): a feature card at the very top; stays hidden (no space) for everyone else
-      var pl = h('div', { class: 'pr-list home', 'data-private-list': '', hidden: true });
-      add(root, pl); window.BLK_PRIVATE.list(pl);
-    }
     add(root, h('section', { class: 'lhero' },
       h('picture', null, h('source', { media: '(min-width: 700px)', srcset: IMG + '1600.jpg' }),
         h('img', { src: IMG + '900.jpg', alt: '', width: '900', height: NY ? '1200' : '1260', decoding: 'async', fetchpriority: 'high' })),
